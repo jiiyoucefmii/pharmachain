@@ -1,0 +1,8 @@
+node_modules
+artifacts
+cache
+backend/data
+backend/storage/replica1/*.json
+backend/storage/replica2/*.json
+frontend/dist
+*.bak.sqlite

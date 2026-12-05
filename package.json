@@ -1,0 +1,28 @@
+{
+  "name": "pharmachain",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PharmaChain - pharmaceutical anti-counterfeit verification dApp",
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "compile": "hardhat compile",
+    "test:contracts": "hardhat test",
+    "test:backend": "npm --prefix backend test",
+    "test:all": "npm run test:contracts && npm run test:backend",
+    "start:chain": "hardhat node --hostname 0.0.0.0",
+    "deploy:seed": "hardhat run scripts/seed.js --network localhost",
+    "seed:demo": "node scripts/seed-demo-batch.js",
+    "start:backend": "npm --prefix backend start",
+    "start:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "reset:data": "node scripts/reset-data.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/merkle-tree": "^1.0.0",
+    "hardhat": "^2.22.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.0"
+  }
+}

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PharmaChain - Project Report - Group 10, Section 2</title>
+<style>
+  @page { size: A4 portrait; margin: 18mm 18mm 20mm 18mm;
+    @bottom-center { content: counter(page); font-family: "Segoe UI", Arial, sans-serif; font-size: 8.5pt; color: #64748b; }
+    @bottom-left { content: "PharmaChain - Group 10, Section 2"; font-family: "Segoe UI", Arial, sans-serif; font-size: 8pt; color: #94a3b8; }
+    @bottom-right { content: "ENSIA - Introduction to Blockchain Lab 2026/2027"; font-family: "Segoe UI", Arial, sans-serif; font-size: 8pt; color: #94a3b8; }
+  }
+  @page cover { margin: 0; @bottom-center { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+  :root { --teal: #0f766e; --teal-l: #ccfbf1; --ink: #0f172a; --slate: #475569; --line: #cbd5e1; --bg: #f1f5f9; --red:#b91c1c; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Georgia, "Cambria", "Times New Roman", serif; font-size: 10.2pt; line-height: 1.46; color: var(--ink); margin: 0; }
+  h1, h2, h3, h4, table, figcaption, .cover, .toc, .callout, .label { font-family: "Segoe UI", "Calibri", Arial, sans-serif; }
+  h1 { font-size: 19pt; color: var(--teal); margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 2px solid var(--teal); break-after: avoid; letter-spacing: -0.2px; }
+  h2 { font-size: 12.5pt; margin: 6mm 0 2mm; color: var(--ink); break-after: avoid; }
+  h3 { font-size: 10.6pt; margin: 4mm 0 1.5mm; color: var(--teal); break-after: avoid; }
+  p { margin: 0 0 2.6mm; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1mm; text-align: left; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; background: var(--bg); padding: 0.3mm 1mm; border-radius: 1mm; color: #0b4f4a; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; line-height: 1.35; background: var(--bg); border: 1px solid var(--line); border-left: 3px solid var(--teal); padding: 2.5mm 3mm; margin: 0 0 3.5mm; white-space: pre-wrap; break-inside: avoid; border-radius: 1.5mm; }
+  section.chapter { break-before: auto; margin-top: 9mm; }
+  section.chapter.first { margin-top: 0; break-before: page; }
+  thead { display: table-header-group; } tr { break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 1mm 0 4mm; font-size: 8.7pt; line-height: 1.32; }
+  th { background: var(--teal); color: #fff; text-align: left; padding: 1.6mm 2mm; font-weight: 600; }
+  td { padding: 1.5mm 2mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  td.c, th.c { text-align: center; }
+  figure { margin: 3mm 0 4.5mm; break-inside: avoid; text-align: center; }
+  figure svg { width: 100%; height: auto; display: block; }
+  figure img { max-width: 100%; border: 1px solid var(--line); border-radius: 2mm; }
+  figcaption { font-size: 8.6pt; color: var(--slate); margin-top: 1.6mm; text-align: center; }
+  figcaption b { color: var(--ink); }
+  .callout { background: var(--teal-l); border-left: 3px solid var(--teal); padding: 2.4mm 3.4mm; margin: 0 0 4mm; font-size: 9.2pt; line-height: 1.4; border-radius: 0 1.5mm 1.5mm 0; break-inside: avoid; }
+  .callout.warn { background: #fef2f2; border-left-color: var(--red); }
+  .callout b { color: var(--ink); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; align-items: start; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; }
+  .shots figure { margin: 0; }
+  .pill { display:inline-block; font-family: "Segoe UI",Arial,sans-serif; font-size: 7.8pt; font-weight:600; padding: 0.2mm 1.6mm; border-radius: 3mm; background: var(--teal-l); color: var(--teal); }
+
+  /* cover */
+  .cover { page: cover; height: 100vh; width: 210mm; position: relative; background: #fff; overflow: hidden; break-after: page; }
+  .cover .band { position:absolute; left:0; top:0; bottom:0; width: 14mm; background: var(--teal); }
+  .cover .inner { position:absolute; left: 30mm; right: 24mm; top: 28mm; }
+  .cover .school { font-size: 15pt; font-weight: 700; color: var(--ink); line-height: 1.25; }
+  .cover .course { font-size: 12pt; color: var(--slate); margin-top: 3mm; }
+  .cover .instr { font-size: 11pt; color: var(--slate); margin-top: 1.5mm; }
+  .cover .rule { height: 1px; background: var(--line); margin: 9mm 0; }
+  .cover .proposal { font-size: 12pt; font-weight: 600; color: var(--teal); text-transform: none; }
+  .cover h1.title { font-size: 54pt; border: 0; color: var(--ink); margin: 14mm 0 2mm; letter-spacing: -1.5px; padding: 0; }
+  .cover .sub { font-size: 13pt; color: var(--slate); }
+  .cover .team { font-size: 11.5pt; white-space: nowrap; font-weight: 600; margin-top: 30mm; line-height: 1.6; }
+  .cover .group { font-size: 12pt; color: var(--slate); margin-top: 3mm; }
+  .cover .date { position:absolute; left: 30mm; bottom: 24mm; font-size: 11pt; color: var(--slate); }
+  .cover .mark { position:absolute; right: 24mm; bottom: 20mm; width: 46mm; opacity: .95; }
+
+  /* toc */
+  .toc h1 { margin-bottom: 6mm; }
+  .toc ol { list-style: none; padding: 0; margin: 0; counter-reset: t; }
+  .toc li { counter-increment: t; padding: 2.4mm 0; border-bottom: 1px dotted var(--line); font-size: 11pt; }
+  .toc li:before { content: counter(t) ".  "; color: var(--teal); font-weight: 700; display:inline-block; width: 8mm; }
+  .toc li span { color: var(--slate); font-size: 9pt; display:block; margin-left: 8mm; }
+  .abstract { margin-top: 10mm; font-size: 10pt; }
+  .abstract h2 { margin-top: 0; }
+</style>
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<div class="cover">
+  <div class="band"></div>
+  <div class="inner">
+    <div class="school">École Nationale Supérieure en Intelligence Artificielle (ENSIA)</div>
+    <div class="course">Introduction to Blockchain Lab — 2026/2027</div>
+    <div class="instr">Instructors: Dr. Noureddine Lasla &amp; Dr. Karim Lounis</div>
+    <div class="rule"></div>
+    <div class="proposal">Mini-Project Proposal #2 — Pharmaceutical Anti-Counterfeit Verification</div>
+    <h1 class="title">PharmaChain</h1>
+    <div class="sub">Batch registry, whole-carton chain of custody, recall propagation and public QR verification for medicines on a local Ethereum chain</div>
+    <div class="team">BAATCHIA Abderrahmane · GARAMIDA Adel Abderraouf · BOUZOUL Mehdi</div>
+    <div class="group">Group 10 — Section 2</div>
+  </div>
+  <svg class="mark" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+    <path d="M60 6 L112 24 V68 C112 100 90 124 60 134 C30 124 8 100 8 68 V24 Z" fill="#ccfbf1" stroke="#0f766e" stroke-width="5"/>
+    <rect x="34" y="40" width="22" height="22" fill="#0f766e"/><rect x="64" y="40" width="22" height="22" fill="#0f766e" opacity=".55"/>
+    <rect x="34" y="70" width="22" height="22" fill="#0f766e" opacity=".55"/><rect x="64" y="70" width="22" height="22" fill="#0f766e"/>
+    <path d="M44 102 L56 112 L78 88" fill="none" stroke="#0f172a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="date">December 2026</div>
+</div>
+
+<!-- ============================ TOC + ABSTRACT ============================ -->
+<div class="toc">
+  <h1>Contents</h1>
+  <ol>
+    <li>Problem and Algerian context<span>Counterfeit medicines, the batch concept, MIPH, ANPP, and what we set out to build</span></li>
+    <li>Why blockchain rather than a centralized database<span>Competitor distrust, the rogue DBA, non-repudiation, shared recall state, honest off-chain boundaries</span></li>
+    <li>System architecture and mapping to Labs 1 to 4<span>Components, data flow, and where each lab concept appears in the code</span></li>
+    <li>Data model and cryptography<span>On-chain entities, hashing and leaf encoding, StandardMerkleTree, SQLite index versus replica proof store</span></li>
+    <li>Custom extensions beyond the base proposal<span>Seventeen additions that turn the starting idea into a deployable design</span></li>
+    <li>Security analysis and automated test results<span>Threat table, verified test numbers, revert reasons observed live</span></li>
+    <li>Honest trust boundaries<span>What the system cannot prove, stated plainly</span></li>
+    <li>Real-world Algerian deployment path<span>Consortium Besu network, GS1 bridge, pharmacy software, pinning service</span></li>
+    <li>Conclusion and references</li>
+  </ol>
+  <div class="abstract">
+    <h2>Abstract</h2>
+    <p>Falsified and substandard medicines remain a public-health problem, and the weak point is rarely a single laboratory: it is the chain of independent companies between the production line and the patient, none of which fully trusts the others' records. PharmaChain is a working decentralized application that registers each medicine batch on a blockchain as one 32-byte Merkle root, tracks whole cartons through a two-step (propose, then accept) custody protocol between a regulator-approved manufacturer, distributors and pharmacies, records every recall, suspension and dispensing event in a shared append-only history, and lets any patient verify a box by scanning its QR code without a wallet.</p>
+    <p>The system consists of one Solidity contract (<code>PharmaRegistry</code>, 23,909 bytes of deployed code), an Express importer with a pure-JavaScript SQLite duplicate index and a two-replica proof store with automatic failover, and a React front-end with six views. It is verified by 32 contract tests, 24 backend tests including a live proof that a backend-built Merkle proof passes the contract's <code>verifyBox</code> and <code>dispenseBox</code>, and 17 front-end logic self-tests. We are explicit about what a registry cannot establish: a verified identifier is not proof about the physical contents of a box, and Section 7 lists the remaining trust boundaries one by one.</p>
+  </div>
+</div>
+
+<!-- ============================ 1 PROBLEM ============================ -->
+<section class="chapter first">
+<h1>1. Problem and Algerian context</h1>
+
+<h2>1.1 The counterfeit-medicine problem</h2>
+<p>A counterfeit or falsified medicine is dangerous in two ways: it may contain no active ingredient, the wrong one, or a toxic one, and it erodes trust in the legitimate supply chain. The World Health Organization estimated in 2017 that roughly one in ten medical products circulating in low- and middle-income countries is substandard or falsified. Fraudsters exploit the fact that a pharmaceutical supply chain has many hand-offs: a product leaves a manufacturer, passes through one or more wholesale distributors, reaches a pharmacy, and only then a patient. At every hop a paper delivery note or an entry in a company-owned system is the only evidence, and each of those records is controlled by the party that has an interest in it.</p>
+<p>Three practical questions follow, and they are exactly the ones the proposal asks a solution to answer: <em>Is this box one that a legitimate manufacturer actually produced?</em> <em>Who has legitimately held it since?</em> <em>Has the batch it belongs to been recalled or has it expired?</em></p>
+
+<h2>1.2 Batches, cartons and boxes</h2>
+<p>The course proposal defines the unit of regulation precisely: a <strong>batch</strong> (also called a lot) is a quantity of a medicine produced in one manufacturing run, under the same conditions and from the same raw materials. All boxes in a batch share the same batch number, manufacturing date and expiry date, and, importantly, quality control, traceability and recalls all work at batch level: if a problem is found, the manufacturer recalls &ldquo;batch X&rdquo; rather than every box of that medicine ever made. The proposal's example is 50,000 boxes of paracetamol 500 mg from one production run forming one batch, with individual boxes optionally carrying their own serial numbers.</p>
+<p>Our design record adds the physical hierarchy that real distribution uses. A batch is packed into <strong>cartons</strong> (sealed shipping units with a unique identifier and a fixed number of boxes, never repacked in this prototype); a carton contains individual retail <strong>boxes</strong>, each with a manufacturer-supplied serial number. Custody moves by whole carton between organisations; boxes are dispensed one by one by pharmacies. The resulting four-level model is Product &rarr; Batch &rarr; Carton &rarr; Box (Figure 2 in Section 4).</p>
+
+<h2>1.3 The Algerian setting</h2>
+<p>Pharmaceutical policy in Algeria is shaped by the <strong>Ministry of the Pharmaceutical Industry (MIPH)</strong>, which steers national production and import substitution, and by the <strong>National Agency of Pharmaceutical Products (ANPP, Agence Nationale des Produits Pharmaceutiques)</strong>, the regulator responsible for registration and marketing authorisation of medicines and for pharmaceutical oversight. The domestic ecosystem combines public producers such as Saidal (with plants including Constantine), private manufacturers such as Biopharm, licensed wholesale distributors, the hospital central pharmacy (PCH), and thousands of community pharmacies. The names we use in the demonstration (&ldquo;Saidal Constantine&rdquo;, &ldquo;Biopharm Algiers&rdquo;, &ldquo;Grossiste Alpha (Alger)&rdquo;, &ldquo;Pharmacie El-Amel (Alger)&rdquo;, &ldquo;ANPP Regulator&rdquo;) are illustrative: no real organisation has agreed to take part, and we make no claim about their actual systems.</p>
+<p>This setting is a good fit for a shared ledger for three reasons. First, there is a natural regulator who can act as the approval authority for participants. Second, the participants are commercially independent, and in some cases competitors. Third, when a batch problem arises the regulator and the manufacturer must be able to act quickly and have every downstream actor, and the patient, see the same status.</p>
+
+<h2>1.4 Scope and goals of PharmaChain</h2>
+<table>
+<thead><tr><th style="width:27%">Goal</th><th>How PharmaChain addresses it</th></tr></thead>
+<tr><td>Register batches immutably</td><td>One Merkle root per batch, plus batch number, dates, product and registering manufacturer, written once and never overwritten.</td></tr>
+<tr><td>Prove box membership cheaply</td><td>Thousands of serial numbers committed by a 32-byte root; any single box proves membership with a logarithmic proof.</td></tr>
+<tr><td>Chain of custody</td><td>Two-step carton transfers between approved organisations; every accepted hand-off is on-chain and signed by both parties.</td></tr>
+<tr><td>Recall visible to everyone</td><td>Recall/invalidation stored on-chain; the public verifier shows it above every other status.</td></tr>
+<tr><td>Public verification</td><td>Wallet-less page reachable by QR code; honest result vocabulary (valid, already dispensed, recalled, restricted, unavailable, not verified).</td></tr>
+<tr><td>Contract-enforced access control</td><td>Every write function rejects unauthorised callers on-chain with a readable reason; the UI is not the security boundary.</td></tr>
+<tr><td>No money</td><td>Local chain only (Chain ID 31337); no mainnet, no value, no tradable tokens, non-payable contract.</td></tr>
+</table>
+<div class="callout"><b>What the result means.</b> PharmaChain verifies a <em>registered identifier and its recorded custody</em>. It does not, and cannot, prove that the tablets inside a box are genuine. This distinction is carried through the user interface wording and is the subject of Section 7.</div>
+</section>
+
+<!-- ============================ 2 WHY BLOCKCHAIN ============================ -->
+<section class="chapter">
+<h1>2. Why blockchain rather than a centralized database</h1>
+<p>The course asks every group to justify the choice. We argue for it from the incentives of the actors, then state where a blockchain does <em>not</em> help.</p>
+
+<h2>2.1 Competitor distrust: nobody can host the truth</h2>
+<p>The parties in this supply chain are manufacturers, wholesalers and pharmacies, plus a regulator. If the registry is a database owned by one manufacturer, a competing manufacturer and the distributors must trust that company's records and its good behaviour. If it is owned by a distributor, the manufacturers must trust the distributor. Even a database hosted by the regulator concentrates trust and compromise risk in one operator, and a single regulator database is a high-value target: as the proposal puts it, a central registry is a single point of failure, and if it is compromised or the operator is bribed, counterfeit batches can be inserted or genuine ones erased and no outside party can detect it. A ledger replicated across the participants' own nodes removes the need to choose a host that everyone distrusts equally.</p>
+
+<h2>2.2 The rogue database administrator</h2>
+<p>With a conventional database, the privileged insider needs one statement to change history, and the change leaves no evidence visible to anyone outside the operator:</p>
+<pre style="white-space:pre">UPDATE batches SET status = 'ACTIVE' WHERE batch_number = 'PCM-261205-3625';   -- un-recall a faulty batch
+DELETE FROM dispensed WHERE serial = 'SAIDAL-261205-8B4CA8-0001';              -- allow a cloned box again
+INSERT INTO batches (...) VALUES (...);                                         -- slip in a counterfeit batch</pre>
+<p>On a blockchain each of these is impossible or loudly visible. State transitions are only reachable through contract functions with enforced rules; a recall has no inverse function; a dispensed box is terminal; and every transaction is permanently recorded with the sender's address. Any participant running a node can replay the full history and detect that someone attempted something. The 32 contract tests in Section 6 exercise these guarantees directly: for example a recalled batch cannot be re-activated, the same <code>(carton, serial)</code> pair cannot be dispensed twice, and a batch's Merkle root cannot be overwritten.</p>
+
+<h2>2.3 Non-repudiation</h2>
+<p>Every state-changing call is signed with the caller's ECDSA key (secp256k1), exactly the primitive studied in Lab 3. A distributor cannot later deny having accepted a carton, and a manufacturer cannot deny having registered or recalled a batch: <code>msg.sender</code> is recorded in the contract state (for example <code>recalledBy</code> on a batch) and in events. The two-step custody protocol makes this symmetric: the sender signs the proposal and the recipient signs the acceptance after inspecting the provenance, so a custody change is a bilateral, attributable act rather than a one-sided database edit.</p>
+
+<h2>2.4 Shared recall and suspension state</h2>
+<p>Recalls and regulatory sanctions are only useful if everyone sees the same state at the same moment. In PharmaChain a recall (by the manufacturer or by the regulator), a participant suspension or revocation, and an admin quarantine are single writes to shared state. The consequences propagate by construction rather than by notification emails or batch jobs: from the next block, proposals, acceptances and dispensing of the affected cartons revert, the public verifier shows the warning, and open proposals involving a suspended party are automatically cancelled.</p>
+
+<h2>2.5 Where blockchain does not help: honest boundaries</h2>
+<table>
+<thead><tr><th style="width:30%">Component</th><th>Why a ledger does not, by itself, protect it</th></tr></thead>
+<tr><td>Physical reality</td><td>A ledger records claims about boxes; it cannot see tablets. A counterfeit box carrying a copied valid QR is a physical-world problem (Section 7).</td></tr>
+<tr><td>Off-chain importer and SQLite index</td><td>The duplicate-serial check is performed by our importer. Bypassing it would bypass the check; it is a trusted component of the registration step, although everything it produces is committed on-chain.</td></tr>
+<tr><td>Proof files (replicas)</td><td>Replicas are not tamper-<em>proof</em>, they are tamper-<em>evident</em>: the contract checks every proof against the on-chain root. They affect availability only.</td></tr>
+<tr><td>Admin / regulator key</td><td>Participant approval is a deliberate point of authority (a single admin account in the demo). In a real deployment it would be a multi-signature or governance contract controlled by the regulator.</td></tr>
+<tr><td>The demo chain itself</td><td>Hardhat is one node run by us. It demonstrates the contract logic, not the decentralisation; Section 8 describes the consortium network that would provide the actual replication.</td></tr>
+<tr><td>Offline onboarding (KYC)</td><td>Deciding that a wallet really belongs to a licensed company is done by the regulator outside the chain.</td></tr>
+</table>
+<p>In short, a blockchain is justified here because the problem is multi-party, adversarial, and about <em>agreed history</em>. It is not justified as a lie detector for physical goods, and the design never presents it as one.</p>
+</section>
+
+<!-- ============================ 3 ARCHITECTURE ============================ -->
+<section class="chapter">
+<h1>3. System architecture and mapping to Labs 1 to 4</h1>
+
+<h2>3.1 Components</h2>
+<p>PharmaChain has three runtime components, all started from the repository root with the scripts in the README. They bind to <code>0.0.0.0</code> so that a phone on the same Wi-Fi or hotspot can reach the verifier.</p>
+<figure>
+<svg viewBox="0 0 760 392" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#334155"/></marker>
+    <marker id="art" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0f766e"/></marker>
+  </defs>
+  <!-- users -->
+  <rect x="10" y="12" width="740" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="22" y="30" font-size="11" font-weight="700" fill="#475569">USERS</text>
+  <g font-size="11" fill="#0f172a" text-anchor="middle">
+    <rect x="22" y="38" width="130" height="28" rx="5" fill="#fff" stroke="#94a3b8"/><text x="87" y="56">Patient (phone camera)</text>
+    <rect x="162" y="38" width="130" height="28" rx="5" fill="#fff" stroke="#94a3b8"/><text x="227" y="56">Pharmacy</text>
+    <rect x="302" y="38" width="130" height="28" rx="5" fill="#fff" stroke="#94a3b8"/><text x="367" y="56">Distributor</text>
+    <rect x="442" y="38" width="140" height="28" rx="5" fill="#fff" stroke="#94a3b8"/><text x="512" y="56">Manufacturer</text>
+    <rect x="592" y="38" width="148" height="28" rx="5" fill="#fff" stroke="#94a3b8"/><text x="666" y="56">Regulator (admin)</text>
+  </g>
+  <line x1="380" y1="76" x2="380" y2="104" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="390" y="94" font-size="10" fill="#475569">HTTP (QR URL /verify?carton=&amp;serial=) · MetaMask for writes</text>
+  <!-- frontend -->
+  <rect x="150" y="106" width="460" height="64" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="380" y="128" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">Frontend  ·  React + Vite + Tailwind + ethers v6  ·  :5173</text>
+  <text x="380" y="147" font-size="10.5" fill="#334155" text-anchor="middle">/verify  /admin  /manufacturer  /distributor  /pharmacy  /security-test</text>
+  <text x="380" y="161" font-size="10" fill="#475569" text-anchor="middle">hostname-derived RPC and backend URLs (no hard-coded 127.0.0.1)</text>
+  <!-- arrows to chain and backend -->
+  <path d="M250 170 L170 234" stroke="#0f766e" stroke-width="1.8" fill="none" marker-end="url(#art)"/>
+  <text x="14" y="190" font-size="10" fill="#0f766e">JSON-RPC: reads via JsonRpcProvider,</text><text x="14" y="203" font-size="10" fill="#0f766e">writes via MetaMask signer</text>
+  <path d="M510 170 L590 234" stroke="#0f766e" stroke-width="1.8" fill="none" marker-end="url(#art)"/>
+  <text x="620" y="190" font-size="10" fill="#0f766e">REST: proof by (cartonId, serial),</text><text x="620" y="203" font-size="10" fill="#0f766e">prepare / confirm, sample CSV</text>
+  <!-- chain -->
+  <rect x="10" y="236" width="290" height="140" rx="8" fill="#fff" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="155" y="258" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">Hardhat chain · :8545 · ID 31337</text>
+  <text x="155" y="276" font-size="11" text-anchor="middle" fill="#0f766e" font-weight="700">PharmaRegistry.sol (single contract)</text>
+  <g font-size="10.5" fill="#334155">
+    <text x="24" y="296">· participants, roles, status, carton size</text>
+    <text x="24" y="311">· products, batches (Merkle root, proofCid)</text>
+    <text x="24" y="326">· cartons, holder history, quarantine</text>
+    <text x="24" y="341">· transfer proposals (two-step)</text>
+    <text x="24" y="356">· dispense records keyed by boxKey</text>
+    <text x="24" y="371">· recall / invalidate state, 13 event types</text>
+  </g>
+  <!-- backend -->
+  <rect x="330" y="236" width="420" height="140" rx="8" fill="#fff" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="540" y="258" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a">Backend · Express + sql.js · :4000</text>
+  <g font-size="10.5" fill="#334155">
+    <text x="344" y="278">· canonical CSV validation (count, carton size, format)</text>
+    <text x="344" y="293">· SQLite duplicate-serial index (persisted file)</text>
+    <text x="344" y="308">· StandardMerkleTree builder, proof lookup</text>
+    <text x="344" y="323">· on-chain reconcile of pending reservations</text>
+  </g>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="344" y="334" width="120" height="30" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="404" y="353" fill="#0f172a">Replica 1 files</text>
+    <rect x="474" y="334" width="120" height="30" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="534" y="353" fill="#0f172a">Replica 2 files</text>
+    <rect x="604" y="334" width="136" height="30" rx="5" fill="#fff" stroke="#94a3b8" stroke-dasharray="4 3"/><text x="672" y="353" fill="#475569">local IPFS (optional)</text>
+  </g>
+  <path d="M330 300 L302 300" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+</svg>
+<figcaption><b>Figure 1.</b> Runtime architecture. The chain is the authority; the backend contributes the duplicate index and proof availability only.</figcaption>
+</figure>
+
+<h2>3.2 Typical flows</h2>
+<ol>
+<li><strong>Batch registration.</strong> The manufacturer uploads (or generates) a serial CSV; the backend validates it, reserves the serials as <em>pending</em>, builds the Merkle tree, stores the proof document in both replicas and returns <code>merkleRoot</code> and <code>proofCid</code>; the manufacturer's wallet signs <code>registerBatch</code>; the backend then confirms the reservation after checking the chain.</li>
+<li><strong>Custody.</strong> The holder calls <code>proposeTransfer</code> (cartons reserved); the named recipient inspects provenance and calls <code>acceptProposal</code> (holder changes, history extended), or rejects.</li>
+<li><strong>Dispensing.</strong> A pharmacy holding the carton fetches the box's proof from Replica 1 (failing over to Replica 2) and calls <code>dispenseBox</code>; the contract verifies the proof against the root and marks the box terminal.</li>
+<li><strong>Public verification.</strong> A phone scans the QR, which encodes only <code>carton</code> and <code>serial</code>; the page reads the chain through a wallet-less provider, fetches the proof and calls the zero-gas <code>verifyBox</code> view.</li>
+</ol>
+
+<h2>3.3 Mapping to Labs 1 to 4</h2>
+<p>The project deliberately re-uses the concepts from the team's four lab sessions, at production-grade tooling.</p>
+<table>
+<thead><tr><th style="width:15%">Lab</th><th style="width:30%">Lab concept</th><th>Where it appears in PharmaChain</th></tr></thead>
+<tr><td><b>Lab 1</b></td><td>Blocks, <code>previous_hash</code>, SHA-256, proof-of-work, REST API</td><td>The local Hardhat chain links signed blocks by hash, exactly the structure we built in Lab 1; the importer exposes a REST API (Express). Proof-of-work is replaced in a real deployment by Proof-of-Authority / QBFT: no energy waste, deterministic finality, and validators that are licensed institutions such as ANPP, manufacturers and PCH (Section 8). Proof files are named by a SHA-256 content hash.</td></tr>
+<tr><td><b>Lab 2</b></td><td>Merkle tree: <code>build_merkle_tree</code>, <code>merkle_proof</code>, <code>verify_merkle_proof</code></td><td>One <code>merkleRoot</code> per batch commits every serial; the backend builds the tree and proofs, the contract verifies with OpenZeppelin <code>MerkleProof</code>. Membership of one box among N costs about log<sub>2</sub>N hashes (16 for 50,000 boxes) while the chain stores 32 bytes.</td></tr>
+<tr><td><b>Lab 3</b></td><td>secp256k1 ECDSA signatures; UTXO and double-spend prevention</td><td>Every custody hand-off and every dispense is a transaction signed with a real private key; <code>msg.sender</code> gives non-repudiation. A box is a single-spend object: <code>dispensedBoxes[boxKey]</code> permits exactly one dispense, so a cloned QR label cannot be dispensed twice.</td></tr>
+<tr><td><b>Lab 4</b></td><td>Solidity ^0.8, O(1) mappings versus O(n) loops, gas, contract RBAC, Web3 front-end</td><td>State lives in O(1) mappings (<code>bytes32 =&gt; Carton</code>, <code>bytes32 =&gt; DispenseRecord</code>). Manufacturer suspension/revocation is an O(1) status lookup at action time rather than a loop over batches. Reverts use <code>require</code> with readable reasons and OpenZeppelin <code>AccessControl</code>. The front-end is React with ethers.js v6 and MetaMask.</td></tr>
+</table>
+</section>
+
+<!-- ============================ 4 DATA MODEL ============================ -->
+<section class="chapter">
+<h1>4. Data model and cryptography</h1>
+
+<h2>4.1 On-chain entities</h2>
+<p>The contract stores six kinds of records. Existence is always tested by id (all ids start at 1), because the default enum value of a non-existent record would otherwise be indistinguishable from a real <em>Active</em> one.</p>
+<table>
+<thead><tr><th style="width:17%">Entity</th><th style="width:32%">Key</th><th>Main fields</th></tr></thead>
+<tr><td>Participant</td><td><code>address</code></td><td>role (Manufacturer, Distributor, Pharmacy), status (Unregistered, Active, Suspended, Revoked), display name, <b>cartonSize</b> (fixed per manufacturer, 0 otherwise), timestamps. Only the public address is stored.</td></tr>
+<tr><td>Product</td><td><code>productId</code></td><td>medicine name, dosage form, owning manufacturer. No external product code, strength or pack size (per the design record).</td></tr>
+<tr><td>Batch</td><td><code>batchId</code></td><td>product, batch number, manufacturing and expiry date, declared box count, carton size, <b>merkleRoot</b>, <b>proofCid</b>, manufacturer, status (Active, Recalled, Invalid), reason, <code>recalledBy</code>. Core fields and root are immutable.</td></tr>
+<tr><td>Carton</td><td><code>cartonId = keccak256(cartonCode)</code></td><td>batch, carton size, dispensed count, current holder, <code>pendingProposalId</code>, quarantine flag and reason, <code>holderHistory[]</code> (starts as <code>[manufacturer]</code>).</td></tr>
+<tr><td>TransferProposal</td><td><code>proposalId</code></td><td>sender, recipient, carton ids, status (Proposed, Accepted, Rejected, Cancelled), timestamps.</td></tr>
+<tr><td>DispenseRecord</td><td><code>boxKey</code></td><td><code>isDispensed</code>, dispensing pharmacy, timestamp. Boxes have no other on-chain record.</td></tr>
+</table>
+<p>Limits protect gas and denial-of-service: at most 50 cartons per batch, 5,000 boxes per batch (CSV), 25 cartons per proposal, 20 open proposals per participant, 50 cartons per quarantine call.</p>
+
+<h2>4.2 Hierarchy and Merkle commitment</h2>
+<figure>
+<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#334155"/></marker></defs>
+  <!-- left hierarchy -->
+  <text x="14" y="18" font-size="11" font-weight="700" fill="#475569">PHYSICAL / LOGICAL HIERARCHY</text>
+  <g font-size="11.5" text-anchor="middle">
+    <rect x="20" y="30" width="170" height="44" rx="7" fill="#0f766e"/><text x="105" y="50" fill="#fff" font-weight="700">Product</text><text x="105" y="65" fill="#d1fae5" font-size="10">Paracetamol 500mg, Tablet</text>
+    <rect x="20" y="100" width="170" height="44" rx="7" fill="#14b8a6"/><text x="105" y="120" fill="#fff" font-weight="700">Batch</text><text x="105" y="135" fill="#ecfeff" font-size="10">1 Merkle root, 1 expiry date</text>
+    <rect x="20" y="170" width="170" height="44" rx="7" fill="#5eead4"/><text x="105" y="190" fill="#0f172a" font-weight="700">Carton (fixed size)</text><text x="105" y="205" fill="#134e4a" font-size="10">unique id, one holder, never repacked</text>
+    <rect x="20" y="240" width="170" height="44" rx="7" fill="#ccfbf1" stroke="#0f766e"/><text x="105" y="260" fill="#0f172a" font-weight="700">Box (serial)</text><text x="105" y="275" fill="#134e4a" font-size="10">dispensed one at a time</text>
+  </g>
+  <g stroke="#334155" stroke-width="1.5" marker-end="url(#a2)" fill="none">
+    <line x1="105" y1="74" x2="105" y2="98"/><line x1="105" y1="144" x2="105" y2="168"/><line x1="105" y1="214" x2="105" y2="238"/>
+  </g>
+  <g font-size="9.5" fill="#475569"><text x="112" y="90">1 to many</text><text x="112" y="160">1 to at most 50</text><text x="112" y="230">1 to cartonSize</text></g>
+  <!-- merkle tree -->
+  <text x="250" y="18" font-size="11" font-weight="700" fill="#475569">ONE MERKLE TREE PER BATCH (leaf = double-hashed abi.encode(cartonId, serial))</text>
+  <g font-size="10" text-anchor="middle">
+    <rect x="500" y="30" width="150" height="34" rx="6" fill="#0f172a"/><text x="575" y="45" fill="#fff" font-weight="700">merkleRoot (on-chain)</text><text x="575" y="58" fill="#99f6e4" font-size="9">32 bytes per batch</text>
+    <rect x="390" y="100" width="100" height="30" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="440" y="119" fill="#0f172a">H(h01, h23)</text>
+    <rect x="660" y="100" width="90" height="30" rx="6" fill="#fbbf24" stroke="#b45309"/><text x="705" y="119" fill="#0f172a" font-weight="700">sibling n2</text>
+    <rect x="330" y="170" width="70" height="30" rx="6" fill="#fbbf24" stroke="#b45309"/><text x="365" y="189" fill="#0f172a" font-weight="700">sibling n0</text>
+    <rect x="450" y="170" width="70" height="30" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="485" y="189" fill="#0f172a">h23</text>
+    <rect x="590" y="170" width="70" height="30" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="625" y="189" fill="#0f172a">h45</text>
+    <rect x="690" y="170" width="60" height="30" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="720" y="189" fill="#0f172a">h67</text>
+    <rect x="300" y="240" width="62" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="331" y="256" fill="#0f172a">leaf 0</text><text x="331" y="269" font-size="8.5" fill="#475569">serial A</text>
+    <rect x="372" y="240" width="62" height="36" rx="6" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/><text x="403" y="256" fill="#0f172a" font-weight="700">leaf 1</text><text x="403" y="269" font-size="8.5" fill="#134e4a">your box</text>
+    <rect x="444" y="240" width="62" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="475" y="256" fill="#0f172a">leaf 2</text><text x="475" y="269" font-size="8.5" fill="#475569">serial C</text>
+    <rect x="516" y="240" width="62" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="547" y="256" fill="#0f172a">leaf 3</text><text x="547" y="269" font-size="8.5" fill="#475569">serial D</text>
+    <rect x="588" y="240" width="62" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="619" y="256" fill="#0f172a">leaf 4</text><text x="619" y="269" font-size="8.5" fill="#475569">...</text>
+    <rect x="660" y="240" width="62" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="691" y="256" fill="#0f172a">leaf N-1</text><text x="691" y="269" font-size="8.5" fill="#475569">...</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1.3" fill="none">
+    <path d="M575 64 L440 100"/><path d="M575 64 L705 100"/>
+    <path d="M440 130 L365 170"/><path d="M440 130 L485 170"/>
+    <path d="M705 130 L625 170"/><path d="M705 130 L720 170"/>
+    <path d="M365 200 L331 240"/><path d="M365 200 L403 240"/><path d="M485 200 L475 240"/><path d="M485 200 L547 240"/>
+    <path d="M625 200 L619 240"/><path d="M720 200 L691 240"/>
+  </g>
+  <g stroke="#0f766e" stroke-width="3" fill="none"><path d="M575 64 L440 100"/><path d="M440 130 L365 170"/><path d="M365 200 L403 240"/></g>
+  <text x="14" y="308" font-size="10.5" fill="#0f172a">Proof for leaf 1 = [ sibling n0, h23, sibling n2, ... ]: about log2(N) hashes. For 50,000 boxes that is 16 hashes (512 bytes).</text>
+  <text x="14" y="323" font-size="10.5" fill="#475569">Verifier recomputes the path with sorted-pair hashing and compares the result with the on-chain root.</text>
+</svg>
+<figcaption><b>Figure 2.</b> The four-level hierarchy and the per-batch Merkle tree. Highlighted: the proof path for one box.</figcaption>
+</figure>
+
+<h2>4.3 Exact hashing and leaf encoding</h2>
+<p>An ambiguous serialisation would silently break verification, so the encoding is fixed and bit-identical across Solidity, the backend, the front-end and the tests:</p>
+<pre style="white-space:pre">cartonId = keccak256(bytes(cartonCode))                      // ethers.id(cartonCode)
+leaf     = keccak256(bytes.concat(keccak256(abi.encode(cartonId, serialNumber))))
+boxKey   = keccak256(abi.encode(cartonId, serialNumber))      // dispense lock
+tree     = StandardMerkleTree.of(entries, ["bytes32", "string"])   // [cartonId, serial]</pre>
+<p>Key points. (1) <code>abi.encode</code> is used, never <code>abi.encodePacked</code>, so no two different <code>(cartonId, serial)</code> pairs can produce the same byte string. (2) The leaf is hashed twice, the standard OpenZeppelin construction, so a 64-byte internal node can never be reinterpreted as a leaf (the second-preimage attack on Merkle trees). (3) OpenZeppelin's tree sorts pairs before hashing, so a proof is just an array of sibling hashes without left/right flags. (4) The design record's conceptual formula wrote the pair as <code>(serial, carton)</code>; we fixed the order as <code>(cartonId, serial)</code> and use it everywhere. (5) <strong>Canonical form:</strong> carton codes and serials are trimmed and upper-cased in ASCII by every component before hashing, because a case difference would change the Keccak output.</p>
+<p>Proof size is logarithmic: a batch of N boxes needs <code>ceil(log2 N)</code> sibling hashes. The largest batch we allow (5,000 boxes) needs 13 hashes, 416 bytes; the 20-box demo batch needs 5. The chain only ever stores the 32-byte root, regardless of N.</p>
+
+<h2>4.4 Two different off-chain stores, two different jobs</h2>
+<p>The design record warns that &ldquo;the Merkle root and IPFS alone cannot perform&rdquo; the global duplicate query. Our backend therefore has two separate off-chain stores, deliberately kept apart:</p>
+<table>
+<thead><tr><th style="width:21%"></th><th style="width:39%">(a) SQLite duplicate-serial index</th><th>(b) Replicated proof store</th></tr></thead>
+<tr><td><b>Purpose</b></td><td>Refuse a CSV containing a serial already registered in any earlier batch of any manufacturer.</td><td>Make each box's Merkle proof retrievable by <code>(cartonId, serial)</code> after registration.</td></tr>
+<tr><td><b>Technology</b></td><td><code>sql.js</code> (pure JS/WASM SQLite, persisted atomically to <code>backend/data/importer.sqlite</code>); <code>registered_serials.serial</code> is <code>PRIMARY KEY</code>.</td><td>One JSON document per batch, stored identically in <code>replica1/</code> and <code>replica2/</code>; optionally pinned to a local IPFS daemon.</td></tr>
+<tr><td><b>Query type</b></td><td>Mutable, relational, global: &ldquo;does serial X exist anywhere?&rdquo;</td><td>Immutable, content-addressed, by id: &ldquo;give me the document with hash H&rdquo;.</td></tr>
+<tr><td><b>Why not the other one?</b></td><td>Needed because the chain deliberately does not store serials.</td><td>Content-addressed storage retrieves by hash; it has no secondary index, so it cannot answer a cross-file question without fetching every document.</td></tr>
+<tr><td><b>Failure effect</b></td><td>A bypassed importer could let a duplicate serial be registered in a new batch (a boundary we state in Section 7).</td><td>Withheld or corrupted data makes verification <em>unavailable</em> or <em>not verified</em>; it can never make a fake box verify.</td></tr>
+</table>
+<p>The proof document contains the serial-to-carton mapping, every entry with its proof, and the tree dump. Its identifier is <code>proofCid = "sha256-" + hex(SHA-256(exact stored bytes))</code>, a content hash in the spirit of an IPFS CID. It is written on-chain in the batch record, so the chain itself is the manifest: a verifier goes <code>cartonId</code> &rarr; <code>getCarton</code> &rarr; <code>batchId</code> &rarr; <code>getBatch</code> &rarr; <code>proofCid</code> and then asks a replica for the single proof of <code>(cartonId, serial)</code>.</p>
+
+<h2>4.5 Availability, not integrity</h2>
+<p>The central security claim of the storage design is that replicas affect <strong>availability only</strong>. Consider every action an adversary who controls a replica can take:</p>
+<table>
+<thead><tr><th style="width:34%">Adversary action</th><th style="width:36%">Defence</th><th>Observed result</th></tr></thead>
+<tr><td>Refuse to answer / go offline</td><td>Verifier fails over to the second replica; if both are down it says so.</td><td>Replica 2 badge, or <b>VERIFICATION UNAVAILABLE</b></td></tr>
+<tr><td>Modify the stored file</td><td>Backend re-hashes the file and compares with the CID before serving.</td><td>HTTP 502 <code>INTEGRITY_MISMATCH</code>, failover (tested)</td></tr>
+<tr><td>Serve a plausible but wrong proof</td><td>Contract recomputes the leaf and verifies the proof against the on-chain root.</td><td><code>proofValid = false</code>, <b>IDENTIFIER NOT VERIFIED</b></td></tr>
+<tr><td>Invent a proof for a fake serial</td><td>Requires a Keccak-256 preimage or collision for the committed root: infeasible.</td><td>Not possible</td></tr>
+</table>
+<p>The contract is the only judge of membership; everything else exists to move bytes.</p>
+</section>
+
+<!-- ============================ 5 EXTENSIONS ============================ -->
+<section class="chapter">
+<h1>5. Custom extensions beyond the base proposal</h1>
+<p>The proposal's starting idea is a batch and serial registry, hand-over between distributor and pharmacy, a recall flag and a public verification page. Our concrete use case is the Algerian medicine supply chain with a regulator, several manufacturers with different packaging, wholesalers and pharmacies. We added the following, each implemented and covered by tests or by the live end-to-end check.</p>
+<table>
+<thead><tr><th style="width:4%" class="c">#</th><th style="width:27%">Extension</th><th>What it does and why it matters</th></tr></thead>
+<tr><td class="c">1</td><td>Per-manufacturer fixed carton size</td><td>Saidal packs 10 boxes per carton, Biopharm 20. The size is fixed at participant registration and enforced on-chain: <code>declaredBoxCount == cartons x cartonSize</code>. Guarantees uniform cartons permanently.</td></tr>
+<tr><td class="c">2</td><td>Two-step proposals with reservation</td><td>Sender proposes, named recipient accepts; the proposal reserves its cartons (<code>pendingProposalId</code>) so they cannot be double-offered; acceptance is all-or-nothing and re-validates every carton.</td></tr>
+<tr><td class="c">3</td><td>Dual-authority recall</td><td>A batch can be recalled by its manufacturer (while Active or Suspended) or by the regulator (<code>ADMIN_ROLE</code>) in an emergency; <code>recalledBy</code> is stored. Invalidation (mistaken registration) remains manufacturer-only. A Revoked manufacturer cannot recall, the regulator can.</td></tr>
+<tr><td class="c">4</td><td>O(1) manufacturer status enforcement</td><td>Propose, accept, dispense and verify read the manufacturer's status at call time. Suspending or revoking a manufacturer therefore needs no loop over its batches and takes effect on all of them at once.</td></tr>
+<tr><td class="c">5</td><td>Bounded auto-cancel</td><td>Suspending or revoking a participant cancels all its open proposals (as sender or recipient) and unlocks the cartons. Bounded by 20 open proposals per participant and 25 cartons per proposal (at most 500 unlocks), with O(1) swap-and-pop removal from the active list.</td></tr>
+<tr><td class="c">6</td><td>No-wedge reject and cancel</td><td><code>rejectProposal</code> and <code>cancelProposal</code> perform no batch, expiry or quarantine checks, so a proposal can always be closed even after a recall.</td></tr>
+<tr><td class="c">7</td><td>Past-holder red warning and quarantine</td><td>If a distributor is suspended <em>after</em> handing a carton on, dispensing stays allowed but <code>verifyBox</code> returns <code>flaggedPastHolders</code> and every screen shows a red warning naming that distributor. The regulator can additionally quarantine specific cartons (hard block).</td></tr>
+<tr><td class="c">8</td><td>Replica failover and integrity check</td><td>Two replicas, automatic failover, CID re-hash on read, optional real IPFS pin, and a regulator-side outage simulator to demonstrate both failover and the honest <em>unavailable</em> state.</td></tr>
+<tr><td class="c">9</td><td>Prepare / confirm / abort importer protocol</td><td>Serials are reserved as <em>pending</em> (15-minute TTL), committed after the transaction, released on abort. A lazy on-chain reconcile promotes a pending reservation whose transaction landed late instead of purging it. Stale databases are archived when the chain is redeployed.</td></tr>
+<tr><td class="c">10</td><td>Attacker (security) test console</td><td>A page that fires protected calls from an unauthorised account and shows the real contract-level revert, to prove authorisation lives in the contract.</td></tr>
+<tr><td class="c">11</td><td>Pre-acceptance provenance inspector</td><td>Before accepting, a distributor or pharmacy sees an origin badge (single versus mixed manufacturers), boxes per carton, total boxes, per-carton product, batch, expiry, manufacturer, full custody trajectory and any red past-holder warning.</td></tr>
+<tr><td class="c">12</td><td>LAN QR for phones</td><td>QR codes encode the machine's LAN address (selectable in the modal) rather than <code>localhost</code>; the phone's native camera opens <code>/verify?carton=&amp;serial=</code> and the page auto-verifies, avoiding the browser's block on camera access over plain HTTP.</td></tr>
+<tr><td class="c">13</td><td>Safety-first verification banners</td><td>Recalled, invalid, expired, suspended/revoked manufacturer, quarantine, restricted holder and past-holder warnings are always rendered above the primary status, even for an already-dispensed box. A patient scanning a recalled box at home is warned first.</td></tr>
+<tr><td class="c">14</td><td>Readable reverts and live notifications</td><td>Every contract check has a <code>PR: ...</code> reason decoded in the UI; a notification bell is driven by contract events.</td></tr>
+<tr><td class="c">15</td><td>Mixed-manufacturer scenario</td><td>Two manufacturers with different carton sizes can send cartons in one proposal, demonstrating the &ldquo;mixed manufacturers&rdquo; origin badge.</td></tr>
+<tr><td class="c">16</td><td>Carton-capacity guard</td><td>Independently of the Merkle proof, <code>dispensedCount &lt; cartonSize</code> is enforced, so even a maliciously over-sized tree cannot dispense more boxes than a carton holds (tested with a deliberately crafted tree).</td></tr>
+<tr><td class="c">17</td><td>Sample CSV generator and demo seeding</td><td>One-click guaranteed-unique serials, deterministic seed script with six accounts, and an optional demo-batch script that leaves three ready-to-scan cartons at three different custody stages.</td></tr>
+</table>
+
+<h2>5.1 The interface</h2>
+<figure style="max-width:132mm;margin-left:auto;margin-right:auto"><img src="../assets/fig_verify_valid.png" alt="Public verification page showing REGISTERED IDENTIFIER (VALID)"><figcaption><b>Figure 3.</b> Public verifier (no wallet) for a carton held by a pharmacy: valid registered identifier with the honest notice, Replica 1 badge, product, batch with registration transaction and Merkle root, carton and custody timeline.</figcaption></figure>
+<figure style="max-width:132mm;margin-left:auto;margin-right:auto"><img src="../assets/fig_verify_forged.png" alt="Public verification page showing IDENTIFIER NOT VERIFIED"><figcaption><b>Figure 4.</b> A forged serial on a real carton: neither replica holds a matching proof, so the page shows IDENTIFIER NOT VERIFIED with an honest disclaimer.</figcaption></figure>
+
+<h2>5.2 Transfer protocol</h2>
+<figure>
+<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#334155"/></marker></defs>
+  <g font-size="11" text-anchor="middle">
+    <circle cx="30" cy="110" r="9" fill="#0f172a"/>
+    <rect x="170" y="78" width="190" height="64" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+    <text x="265" y="102" font-weight="700" fill="#0f172a" font-size="13">Proposed</text><text x="265" y="119" fill="#134e4a" font-size="10">cartons reserved</text><text x="265" y="132" fill="#134e4a" font-size="10">(pendingProposalId)</text>
+    <rect x="490" y="8" width="250" height="64" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="615" y="29" font-weight="700" fill="#14532d" font-size="13">Accepted</text><text x="615" y="46" fill="#166534" font-size="10">acceptProposal by the named recipient</text><text x="615" y="60" fill="#166534" font-size="10">holder changes, history appended</text>
+    <rect x="490" y="78" width="250" height="64" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+    <text x="615" y="99" font-weight="700" fill="#7f1d1d" font-size="13">Rejected</text><text x="615" y="116" fill="#991b1b" font-size="10">rejectProposal by the named recipient</text><text x="615" y="130" fill="#991b1b" font-size="10">cartons unlocked</text>
+    <rect x="490" y="148" width="250" height="64" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+    <text x="615" y="169" font-weight="700" fill="#334155" font-size="13">Cancelled</text><text x="615" y="186" fill="#475569" font-size="10">cancelProposal by sender, or auto-cancel</text><text x="615" y="200" fill="#475569" font-size="10">when a party is suspended or revoked</text>
+  </g>
+  <g stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#a3)">
+    <path d="M39 110 L168 110"/>
+    <path d="M360 94 L488 42"/><path d="M360 110 L488 110"/><path d="M360 126 L488 178"/>
+  </g>
+  <text x="40" y="98" font-size="10" fill="#0f172a">proposeTransfer</text>
+  <g font-size="10" fill="#475569">
+    <text x="14" y="238">Accept re-validates every carton: sender and manufacturer Active, batch Active and unexpired, carton not quarantined, holder unchanged.</text>
+    <text x="14" y="253">Reject and cancel never re-check the batch, so no proposal can wedge after a recall.</text>
+    <text x="14" y="268">Routes: Manufacturer to Distributor or Pharmacy; Distributor to Distributor or Pharmacy. No self-transfer, no return, no transfer to a manufacturer.</text>
+  </g>
+</svg>
+<figcaption><b>Figure 5.</b> Proposal state machine. All three end states are terminal; every transition is a signed transaction with an event.</figcaption>
+</figure>
+
+<h2>5.3 Verification flow</h2>
+<figure>
+<svg viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs><marker id="a4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#334155"/></marker></defs>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="10" y="14" width="130" height="46" rx="7" fill="#f1f5f9" stroke="#94a3b8"/><text x="75" y="34" fill="#0f172a" font-weight="700">1. Scan QR</text><text x="75" y="49" fill="#475569" font-size="9.5">carton + serial</text>
+    <rect x="165" y="14" width="150" height="46" rx="7" fill="#f1f5f9" stroke="#94a3b8"/><text x="240" y="34" fill="#0f172a" font-weight="700">2. Canonicalise</text><text x="240" y="49" fill="#475569" font-size="9.5">cartonId = id(cartonCode)</text>
+    <rect x="340" y="14" width="150" height="46" rx="7" fill="#ccfbf1" stroke="#0f766e"/><text x="415" y="34" fill="#0f172a" font-weight="700">3. Chain: getCarton</text><text x="415" y="49" fill="#134e4a" font-size="9.5">then getBatch (proofCid)</text>
+    <rect x="515" y="14" width="235" height="46" rx="7" fill="#fee2e2" stroke="#b91c1c"/><text x="632" y="34" fill="#7f1d1d" font-weight="700">unknown carton</text><text x="632" y="49" fill="#991b1b" font-size="9.5">IDENTIFIER NOT VERIFIED</text>
+  </g>
+  <g stroke="#334155" stroke-width="1.5" fill="none" marker-end="url(#a4)">
+    <path d="M140 37 L163 37"/><path d="M315 37 L338 37"/><path d="M490 37 L513 37"/><path d="M415 60 L415 92"/>
+  </g>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="320" y="94" width="190" height="44" rx="7" fill="#fff" stroke="#0f766e" stroke-width="1.6"/><text x="415" y="113" fill="#0f172a" font-weight="700">4. Ask Replica 1 for proof</text><text x="415" y="128" fill="#475569" font-size="9.5">(cartonId, serial) + CID integrity check</text>
+    <rect x="320" y="170" width="190" height="44" rx="7" fill="#fff" stroke="#0f766e" stroke-width="1.6"/><text x="415" y="189" fill="#0f172a" font-weight="700">5. Else ask Replica 2</text><text x="415" y="204" fill="#475569" font-size="9.5">badge: Replica 2 (failover)</text>
+    <rect x="570" y="170" width="180" height="44" rx="7" fill="#fef3c7" stroke="#b45309"/><text x="660" y="189" fill="#78350f" font-weight="700">both unreachable</text><text x="660" y="204" fill="#92400e" font-size="9.5">VERIFICATION UNAVAILABLE</text>
+    <rect x="320" y="246" width="190" height="44" rx="7" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/><text x="415" y="265" fill="#0f172a" font-weight="700">6. verifyBox (view, zero gas)</text><text x="415" y="280" fill="#134e4a" font-size="9.5">contract checks proof vs root</text>
+    <rect x="570" y="246" width="180" height="44" rx="7" fill="#fee2e2" stroke="#b91c1c"/><text x="660" y="265" fill="#7f1d1d" font-weight="700">proof invalid</text><text x="660" y="280" fill="#991b1b" font-size="9.5">IDENTIFIER NOT VERIFIED</text>
+    <rect x="10" y="318" width="740" height="52" rx="7" fill="#f8fafc" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="380" y="338" fill="#0f172a" font-weight="700">7. Render safety banners first, then the primary status</text>
+    <text x="380" y="355" fill="#134e4a" font-size="10">RECALLED, INVALID, EXPIRED, MANUFACTURER SUSPENDED/REVOKED, QUARANTINED, RESTRICTED, PAST HOLDER, then ALREADY DISPENSED or VALID</text>
+  </g>
+  <g stroke="#334155" stroke-width="1.5" fill="none" marker-end="url(#a4)">
+    <path d="M415 138 L415 168"/><path d="M510 192 L568 192"/><path d="M415 214 L415 244"/><path d="M510 268 L568 268"/><path d="M415 290 L415 316"/>
+  </g>
+  <g font-size="9.5" fill="#475569"><text x="422" y="157">offline, 404 or 502</text><text x="522" y="186">both fail</text><text x="422" y="233">proof found</text><text x="516" y="262">invalid</text><text x="422" y="308">valid</text></g>
+  <path d="M320 116 C 270 116, 270 270, 318 268" stroke="#0f766e" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#a4)"/>
+  <text x="232" y="195" font-size="9.5" fill="#0f766e" text-anchor="middle">proof found on</text><text x="232" y="208" font-size="9.5" fill="#0f766e" text-anchor="middle">Replica 1</text>
+</svg>
+<figcaption><b>Figure 6.</b> Verification flow with replica failover. The answer is always produced by the contract's <code>verifyBox</code>; the replicas only supply the proof bytes.</figcaption>
+</figure>
+</section>
+
+<!-- ============================ 6 SECURITY ============================ -->
+<section class="chapter" style="break-before:page;margin-top:0">
+<h1>6. Security analysis and automated test results</h1>
+
+<h2>6.1 Threat table</h2>
+<table>
+<thead><tr><th style="width:23%">Threat</th><th style="width:44%">Mitigation in the contract / system</th><th>Evidence</th></tr></thead>
+<tr><td>Unauthorised caller invokes a write function</td><td>Every writer checks role and status on-chain with a <code>PR:</code> reason; admin functions use a custom <code>onlyAdmin</code>.</td><td>Test 4; attacker console (live)</td></tr>
+<tr><td>Fake or rival manufacturer registers batches for someone else's product</td><td><code>products[id].manufacturer == msg.sender</code> and Active status required.</td><td>Test 5</td></tr>
+<tr><td>Counterfeit batch with wrong box count / expiry / empty root</td><td>Declared box count must equal cartons x manufacturer carton size; expiry after manufacture and in the future; non-zero root; size limits.</td><td>Tests 6, 7</td></tr>
+<tr><td>Same carton code reused</td><td>Contract writes each carton immediately and requires <code>cartons[id].batchId == 0</code>; backend also rejects collisions.</td><td>Test 8; backend test 2</td></tr>
+<tr><td>Forged serial or tampered proof</td><td>Leaf recomputed on-chain and checked with <code>MerkleProof</code>; unknown carton returns <code>cartonExists=false</code>.</td><td>Tests 9, 17; live FORGED-123</td></tr>
+<tr><td>Cloned QR dispensed twice</td><td><code>dispensedBoxes[boxKey]</code> terminal lock, checked atomically in <code>dispenseBox</code>.</td><td>Test 16; backend interop test</td></tr>
+<tr><td>Dispensing more boxes than a carton holds</td><td><code>dispensedCount &lt; cartonSize</code> guard independent of the proof.</td><td>Test 18</td></tr>
+<tr><td>Dispense during a pending transfer</td><td>Holder must be the caller and <code>pendingProposalId == 0</code>.</td><td>Test 14</td></tr>
+<tr><td>Recalled / invalid / expired product moves or is sold</td><td>Propose, accept and dispense all re-check batch status and expiry.</td><td>Tests 21, 22</td></tr>
+<tr><td>Compromised or rogue manufacturer keeps trading after sanction</td><td>O(1) manufacturer status check on every action; revoked is permanent.</td><td>Test 23</td></tr>
+<tr><td>Proposals stuck forever after a recall or suspension</td><td>Reject/cancel never re-check batch state; suspension auto-cancels open proposals.</td><td>Tests 24 to 26</td></tr>
+<tr><td>Suspended distributor upstream of a dispensed box</td><td>Dispense allowed but <code>flaggedPastHolders</code> returned; admin quarantine available; current-holder suspension means RESTRICTED.</td><td>Tests 27 to 29</td></tr>
+<tr><td>Gas exhaustion by unbounded loops</td><td>Hard limits (50, 25, 20, 5,000); O(1) swap-and-pop; no loop over batches or boxes.</td><td>Tests 7, 12, 30</td></tr>
+<tr><td>Hash-encoding mismatch between components</td><td>One locked encoding; <code>computeLeaf</code>, <code>computeBoxKey</code>, <code>cartonIdOf</code> cross-checked with ethers and the tree library.</td><td>Test 31; live interop test</td></tr>
+<tr><td>Replica lies or is corrupted</td><td>CID integrity check, failover, and the final on-chain proof check.</td><td>Backend tests 6, 7</td></tr>
+<tr><td>Two importers race on the same serial</td><td>Check and insert inside one synchronous SQLite transaction in a single-threaded process; serial is a primary key.</td><td>Backend tests 2, 10</td></tr>
+<tr><td>Reentrancy or value theft</td><td>No external calls, non-payable, no <code>receive</code>/<code>fallback</code>, no tokens.</td><td>Code review (audit item A18)</td></tr>
+<tr><td>Key exposure</td><td>Only public addresses stored; demo keys are Hardhat's public test keys on a local chain.</td><td>Design</td></tr>
+</table>
+
+<h2>6.2 Automated test results (verified)</h2>
+<table>
+<thead><tr><th style="width:20%">Gate</th><th style="width:30%">Command</th><th>Result</th></tr></thead>
+<tr><td><b>1. Contract</b></td><td><code>npx hardhat compile</code><br><code>npx hardhat test</code></td><td>Compiles without errors. <b>32 passing</b> (31 specified cases; case 21 is split into recalled and invalid). Deployed bytecode <b>23,909 bytes</b>, below the EIP-170 limit of 24,576 bytes, using <code>viaIR</code> and optimizer 200 runs, without <code>allowUnlimitedContractSize</code>.</td></tr>
+<tr><td><b>2. Backend</b></td><td><code>npm --prefix backend test</code></td><td><b>24 / 24 passing</b>: 11 CSV unit tests and 13 API/interop tests, including a live proof that a proof built by Express passes <code>verifyBox</code> and <code>dispenseBox</code> on a spawned Hardhat node, double-dispense revert, Replica 1 to Replica 2 failover, both-offline 503, tampered file 502 <code>INTEGRITY_MISMATCH</code>, database persistence reload, archive on redeploy, and reconcile of late transactions.</td></tr>
+<tr><td><b>3. Frontend</b></td><td><code>npm run build:frontend</code><br><code>npm --prefix frontend run selftest</code></td><td>Production build with 0 errors. <b>17 / 17</b> pure-logic self-tests. Live browser end-to-end check of all 6 routes with 0 application console errors.</td></tr>
+<tr><td><b>4. Portability</b></td><td>audit</td><td>No <code>better-sqlite3</code> and no compiled native add-on in the backend; <code>sql.js</code> persists <code>backend/data/importer.sqlite</code>.</td></tr>
+</table>
+
+<h3>Contract test coverage (32 passing)</h3>
+<p>Roles and registration (1 to 4); product ownership isolation and per-manufacturer carton sizes (5, 6); batch validation and duplicates (7, 8); Merkle verification including forgery (9, 31); happy-path custody and route rules (10 to 13); dispensing, double-dispense, forged proof and carton capacity (14 to 18); dual-authority recall and invalidation (19, 20); recalled, invalid and expired behaviour (21, 22); manufacturer suspension and revocation in O(1) (23); no-wedge reject and cancel (24); bounded auto-cancel (25, 26); past-holder policy, quarantine and RESTRICTED (27 to 29); proposal cap (30).</p>
+
+<h2>6.3 Live end-to-end verification</h2>
+<p>With the three services running and the demo seeded, the following states were exercised in a real browser against the live chain: <b>VALID</b> with the Replica 1 badge; the failover badge &ldquo;Replica 2 (failover)&rdquo; when Replica 1 is switched off; <b>VERIFICATION UNAVAILABLE</b> with both replicas off; <b>IDENTIFIER NOT VERIFIED</b> for a forged serial; <b>ALREADY DISPENSED</b> together with a red <b>PAST HOLDER FLAGGED</b> naming &ldquo;Grossiste Alpha (Alger)&rdquo; after that distributor was suspended (the dispense itself remained allowed); <b>RESTRICTED</b> for a carton still held by the suspended distributor; and the <b>BATCH RECALLED</b> banner displayed above <b>ALREADY DISPENSED</b>.</p>
+<p>Integration also found and fixed two real defects: the ethers v6 <code>JsonRpcProvider</code> caches <code>getTransactionCount</code> for 250 ms, which produced &ldquo;nonce too low&rdquo; on back-to-back scripted transactions (fixed by disabling the cache); and regulator recalls were displayed as a raw address (now labelled &ldquo;Regulator (0x...)&rdquo;).</p>
+
+<h2>6.4 Attacker console: real reverts</h2>
+<p>From unregistered Account #4, each protected call is refused by the contract. These are the strings observed live in the security console:</p>
+<table>
+<thead><tr><th style="width:38%">Call from unauthorised account #4</th><th>Revert reason returned by the contract</th></tr></thead>
+<tr><td><code>registerProduct(...)</code></td><td><code>PR: caller is not active manufacturer</code></td></tr>
+<tr><td><code>recallBatch(1, "attack")</code></td><td><code>PR: not authorized to recall</code></td></tr>
+<tr><td><code>acceptProposal(1)</code></td><td><code>PR: caller is not proposal recipient</code></td></tr>
+<tr><td><code>dispenseBox(carton, "FAKE-SERIAL", [])</code></td><td><code>PR: caller is not active pharmacy</code></td></tr>
+<tr><td><code>registerParticipant(self, Manufacturer, "Evil", 10)</code></td><td><code>PR: caller is not admin</code></td></tr>
+<tr><td><code>quarantineCartons([carton], "attack")</code></td><td><code>PR: caller is not admin</code></td></tr>
+</table>
+<figure style="max-width: 150mm; margin-left:auto; margin-right:auto;">
+<img src="../assets/fig_security.png" alt="Security test console">
+<figcaption><b>Figure 7.</b> The security test console. In <em>simulate</em> mode it needs no wallet; in wallet mode it submits the call and shows the revert caught at gas estimation.</figcaption>
+</figure>
+</section>
+
+<!-- ============================ 7 HONEST BOUNDARIES ============================ -->
+<section class="chapter">
+<h1>7. Honest trust boundaries</h1>
+<p>A security report that only lists strengths is not credible. The following limits are inherent to the problem or to a prototype, and the user interface repeats the main one on every verification page.</p>
+<table>
+<thead><tr><th style="width:24%">Boundary</th><th style="width:46%">What can still go wrong</th><th>What we do about it</th></tr></thead>
+<tr><td><b>Physical box swapping</b></td><td>An organisation can open a sealed carton and replace boxes, or swap a genuine box for a counterfeit that carries a valid copied identifier. The chain records a carton hand-off, not an inspection of every box inside.</td><td>Wording: &ldquo;registered identifier, not physical contents&rdquo;. Tamper-evident packaging, sampling and lab testing remain necessary; the ledger makes the custody trail and the responsible parties auditable.</td></tr>
+<tr><td><b>Copied QR labels</b></td><td>Two boxes bearing the same valid QR cannot be told apart. Repeated public lookups are not evidence of cloning, because a legitimate box can be scanned many times.</td><td>The first dispense wins and the second is refused; a later scan shows ALREADY DISPENSED. This detects reuse at the point of sale, not at the shelf.</td></tr>
+<tr><td><b>Carton contents versus registered list</b></td><td>If the physical contents of a carton differ from the registered serial list, the blockchain cannot discover it.</td><td>Acceptance is an agreed custody change after the recipient has seen the provenance; sampling at reception is a procedure, not a protocol.</td></tr>
+<tr><td><b>Importer bypass</b></td><td>The duplicate-serial check lives in the importer. A manufacturer that registers a batch by calling the contract directly skips it, and the contract alone cannot detect that the same serial text appears in two different cartons.</td><td>Regulator-approved manufacturers only; in deployment the importer would be operated or audited by the regulator; the contract still blocks duplicate cartons and double dispensing per box.</td></tr>
+<tr><td><b>Offline KYC</b></td><td>Deciding that a wallet belongs to a licensed company is done by the regulator outside the system; a wrongly approved wallet is trusted until suspended.</td><td>Single admin role, every approval and sanction is on-chain; revoke and quarantine are available; in production this becomes a multi-signature regulator governance.</td></tr>
+<tr><td><b>Single-node local chain</b></td><td>The demo chain is one Hardhat process operated by us. It has no real replication, so it demonstrates logic, not tamper resistance.</td><td>Section 8: consortium network with independent validators.</td></tr>
+<tr><td><b>Availability</b></td><td>No replica or gateway is guaranteed to answer.</td><td>Failover, honest <em>VERIFICATION UNAVAILABLE</em>, and pinning by several parties in deployment.</td></tr>
+<tr><td><b>Serial generation</b></td><td>Serial format and generation are the manufacturer's responsibility; predictable serials make labels easier to forge.</td><td>Out of scope per the design record; recommend unpredictable serials and GS1 practice.</td></tr>
+<tr><td><b>No returns, no repacking</b></td><td>Returns and carton splitting are not modelled in this prototype.</td><td>Documented scope limit; carton membership is fixed.</td></tr>
+</table>
+<div class="callout warn"><b>Verbatim product wording.</b> &ldquo;This verifies a registered identifier, not the physical contents of the box.&rdquo; and, on a failed lookup, &ldquo;This does not prove the box is counterfeit, and it does not prove it is genuine.&rdquo; The system never states that a medicine is authentic.</div>
+</section>
+
+<!-- ============================ 8 DEPLOYMENT ============================ -->
+<section class="chapter">
+<h1>8. Real-world Algerian deployment path</h1>
+<p>The demonstration runs on one laptop. Turning it into a national pilot is mostly an infrastructure and integration exercise, because the contract already encodes the roles and rules.</p>
+
+<h2>8.1 A consortium network instead of one node</h2>
+<p>We propose a permissioned <strong>Hyperledger Besu</strong> network using the <strong>QBFT</strong> (or IBFT 2.0 / Clique Proof-of-Authority) consensus algorithm, which is Ethereum-compatible so <code>PharmaRegistry.sol</code> deploys unchanged. Validators would be licensed institutions: <strong>ANPP</strong> as the lead authority, the participating <strong>manufacturers</strong> and the <strong>Pharmacie Centrale des Hôpitaux (PCH)</strong>, with wholesaler and pharmacy associations as non-validating observer nodes. This ties back to Lab 1: proof-of-work is unnecessary when block producers are known, accountable organisations; QBFT gives immediate finality, no wasted energy, and a gas price of zero so that no currency is involved. Node and account permissioning would restrict who may run nodes and who may submit transactions, which is consistent with the rule that no tradable asset exists.</p>
+
+<h2>8.2 Bridging to the labels people actually print: GS1 DataMatrix</h2>
+<p>Pharmaceutical packs in regulated markets carry a <strong>GS1 DataMatrix</strong> with a global trade item number, serial number, batch and expiry. Cartons and pallets are identified by an <strong>SSCC</strong> (serial shipping container code) in the GS1 aggregation hierarchy that our design record cites. A bridge service would map the printed identifiers to our identifiers: the carton's SSCC (or manufacturer carton code) becomes <code>cartonCode</code>, and the box's serial (AI 21) becomes <code>serial</code>; the verification URL can be carried as a GS1 Digital Link so a single code serves both the supply chain and the patient. Our design deliberately avoids an externally supplied product code, so the bridge only needs the carton and serial pair that the Merkle tree already commits.</p>
+
+<h2>8.3 Pharmacy software with invisible, app-managed keys</h2>
+<p>A pharmacist will not manage a MetaMask wallet. In deployment, the dispense action would be integrated in the pharmacy's point-of-sale or dispensing software (for example alongside the Chifa social-security reimbursement workflow), which scans the box at the counter and calls <code>dispenseBox</code> through a service that holds the pharmacy's signing key in an HSM or key-management service, tied to the pharmacy's login and licence. The signature remains a genuine ECDSA signature, so non-repudiation is preserved while the user experience is a single scan. Patient data never goes on-chain; only hashes and identifiers do.</p>
+
+<h2>8.4 Proof storage: pinning service</h2>
+<p>Proof documents would be pinned on real IPFS nodes operated by several consortium members (an IPFS Cluster with pinning policy), and the contract's <code>proofCid</code> field would hold a true IPFS content identifier. Our two-replica failover and integrity re-hash already model this; the change is operational (more independent pinners, monitoring that every batch's CID stays reachable). A global duplicate-serial index would remain a database operated under regulator oversight, with off-site backup, because content-addressed storage cannot answer that query (Section 4.4).</p>
+
+<h2>8.5 Phased rollout</h2>
+<table>
+<thead><tr><th style="width:17%">Phase</th><th style="width:38%">Scope</th><th>Exit criterion</th></tr></thead>
+<tr><td>0. Prototype (this work)</td><td>Single-node chain, simulated actors, full contract and UI.</td><td>Course evaluation; documented limits.</td></tr>
+<tr><td>1. Controlled pilot</td><td>3-node Besu QBFT with ANPP, one manufacturer and PCH; one product family; scan-at-dispense in a few pharmacies.</td><td>Throughput, usability and recall-drill timing measured.</td></tr>
+<tr><td>2. Consortium</td><td>More manufacturers and wholesalers as validators or observers; GS1 bridge; pinning by several parties; multi-signature regulator governance.</td><td>Independent audit of contract and importer.</td></tr>
+<tr><td>3. National integration</td><td>Pharmacy POS integration with managed keys, patient-facing GS1 Digital Link, regulator dashboards.</td><td>Regulatory acceptance and operating procedures.</td></tr>
+</table>
+<p>Open questions for such a deployment, which we flag rather than answer, include legal liability for a wrongly approved participant, the policy for reinstating suspended inventory, and how returns and repacking would be modelled.</p>
+</section>
+
+<!-- ============================ 9 CONCLUSION ============================ -->
+<section class="chapter">
+<h1>9. Conclusion and references</h1>
+<p>PharmaChain demonstrates that the proposal's four requirements (batch registry, custody hand-over, recall visible to all, public verification) can be met with a single contract of under 24 KB, one Merkle root per batch and a thin, replaceable off-chain layer whose failure can only reduce availability. The contribution beyond the starting idea is a set of safety rules that matter in practice: whole-carton two-step custody with reservation, dual-authority recall, O(1) enforcement of manufacturer sanctions, bounded auto-cancel, a red past-holder warning, a provenance inspector and an attacker console that proves authorisation lives in the contract. We have been equally explicit about what cannot be proved: a registry attests to identifiers and custody, never to the contents of a box.</p>
+<p>The complete source, tests, runbook and slides are in the project archive; <code>README.md</code> gives the exact commands for a fresh machine and <code>DEMO_RUNBOOK.md</code> the 3-minute defense script.</p>
+
+<h2>References</h2>
+<ol style="font-size:9.4pt">
+<li>Introduction to Blockchain Lab: Mini-Project Proposals, academic year 2026/2027 (Instructors N. Lasla, K. Lounis), Proposal 2 and Common requirements.</li>
+<li>Pharmaceutical Anti-Counterfeit Verification: agreed DApp design and implementation handoff (design record), 3 December 2026.</li>
+<li>OpenZeppelin Contracts 5.x: <code>AccessControl</code>, <code>MerkleProof</code>, and <code>@openzeppelin/merkle-tree</code> (<code>StandardMerkleTree</code>) documentation.</li>
+<li>GS1: Aggregation and packaging hierarchy in the pharmaceutical supply chain (position paper cited by the design record).</li>
+<li>IPFS documentation: data persistence and pinning.</li>
+<li>Hyperledger Besu documentation: QBFT consensus and permissioning.</li>
+<li>World Health Organization, <em>A study on the public health and socioeconomic impact of substandard and falsified medical products</em>, 2017.</li>
+<li>EIP-170: contract code size limit (24,576 bytes).</li>
+<li>Course Labs 1 to 4 (ENSIA, Introduction to Blockchain Lab): blocks and proof-of-work, Merkle trees, ECDSA and UTXO, Solidity and Web3 front-end.</li>
+</ol>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,2364 @@
+{
+  "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "chainId": 31337,
+  "abi": [
+    {
+      "type": "constructor",
+      "stateMutability": "undefined",
+      "payable": false,
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "AccessControlBadConfirmation",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "AccessControlUnauthorizedAccount",
+      "inputs": [
+        {
+          "type": "address",
+          "name": "account"
+        },
+        {
+          "type": "bytes32",
+          "name": "neededRole"
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "BatchRegistered",
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": "batchId",
+          "indexed": true
+        },
+        {
+          "type": "uint256",
+          "name": "productId",
+          "indexed": true
+        },
+        {
+          "type": "address",
+          "name": "manufacturer",
+          "indexed": true
+        },
+        {
+          "type": "string",
+          "name": "batchNumber",
+          "indexed": false
+        },
+        {
+          "type": "bytes32",
+          "name": "merkleRoot",
+          "indexed": false
+        },
+        {
+          "type": "string",
+          "name": "proofCid",
+          "indexed": false
+        },
+        {
+          "type": "uint256",
+          "name": "cartonCount",
+          "indexed": false
+        },
+        {
+          "type": "uint256",
+          "name": "declaredBoxCount",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "BatchStatusChanged",
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": "batchId",
+          "indexed": true
+        },
+        {
+          "type": "uint8",
+          "name": "oldStatus",
+          "indexed": false
+        },
+        {
+          "type": "uint8",
+          "name": "newStatus",
+          "indexed": false
+        },
+        {
+          "type": "string",
+          "name": "reason",
+          "indexed": false
+        },
+        {
+          "type": "address",
+          "name": "by",
+          "indexed": true
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "BoxDispensed",
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "boxKey",
+          "indexed": true
+        },
+        {
+          "type": "bytes32",
+          "name": "cartonId",
+          "indexed": true
+        },
+        {
+          "type": "address",
+          "name": "pharmacy",
+          "indexed": true
+        },
+        {
+          "type": "string",
+          "name": "serialNumber",
+          "indexed": false
+        },
+        {
+          "type": "uint64",
+          "name": "dispensedAt",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "CartonTransferred",
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "cartonId",
+          "indexed": true
+        },
+        {
+          "type": "address",
+          "name": "from",
+          "indexed": true
+        },
+        {
+          "type": "address",
+          "name": "to",
+          "indexed": true
+        },
+        {
+          "type": "uint256",
+          "name": "proposalId",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "CartonsQuarantined",
+      "inputs": [
+        {
+          "type": "bytes32[]",
+          "name": "cartonIds"
+        },
+        {
+          "type": "string",
+          "name": "reason",
+          "indexed": false
+        },
+        {
+          "type": "address",
+          "name": "by",
+          "indexed": true
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "CartonsUnquarantined",
+      "inputs": [
+        {
+          "type": "bytes32[]",
+          "name": "cartonIds"
+        },
+        {
+          "type": "address",
+          "name": "by",
+          "indexed": true
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "ParticipantRegistered",
+      "inputs": [
+        {
+          "type": "address",
+          "name": "account",
+          "indexed": true
+        },
+        {
+          "type": "uint8",
+          "name": "role",
+          "indexed": false
+        },
+        {
+          "type": "string",
+          "name": "displayName",
+          "indexed": false
+        },
+        {
+          "type": "uint256",
+          "name": "cartonSize",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "ParticipantStatusChanged",
+      "inputs": [
+        {
+          "type": "address",
+          "name": "account",
+          "indexed": true
+        },
+        {
+          "type": "uint8",
+          "name": "oldStatus",
+          "indexed": false
+        },
+        {
+          "type": "uint8",
+          "name": "newStatus",
+          "indexed": false
+        },
+        {
+          "type": "string",
+          "name": "reason",
+          "indexed": false
+        },
+        {
+          "type": "address",
+          "name": "by",
+          "indexed": true
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "ProductRegistered",
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": "productId",
+          "indexed": true
+        },
+        {
+          "type": "address",
+          "name": "manufacturer",
+          "indexed": true
+        },
+        {
+          "type": "string",
+          "name": "medicineName",
+          "indexed": false
+        },
+        {
+          "type": "string",
+          "name": "dosageForm",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "ProposalAccepted",
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": "proposalId",
+          "indexed": true
+        },
+        {
+          "type": "address",
+          "name": "sender",
+          "indexed": true
+        },
+        {
+          "type": "address",
+          "name": "recipient",
+          "indexed": true
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "ProposalCancelled",
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": "proposalId",
+          "indexed": true
+        },
+        {
+          "type": "address",
+          "name": "sender",
+          "indexed": true
+        },
+        {
+          "type": "address",
+          "name": "recipient",
+          "indexed": true
+        },
+        {
+          "type": "address",
+          "name": "cancelledBy",
+          "indexed": false
+        },
+        {
+          "type": "string",
+          "name": "reason",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "ProposalCreated",
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": "proposalId",
+          "indexed": true
+        },
+        {
+          "type": "address",
+          "name": "sender",
+          "indexed": true
+        },
+        {
+          "type": "address",
+          "name": "recipient",
+          "indexed": true
+        },
+        {
+          "type": "bytes32[]",
+          "name": "cartonIds"
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "ProposalRejected",
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": "proposalId",
+          "indexed": true
+        },
+        {
+          "type": "address",
+          "name": "sender",
+          "indexed": true
+        },
+        {
+          "type": "address",
+          "name": "recipient",
+          "indexed": true
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "RoleAdminChanged",
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "role",
+          "indexed": true
+        },
+        {
+          "type": "bytes32",
+          "name": "previousAdminRole",
+          "indexed": true
+        },
+        {
+          "type": "bytes32",
+          "name": "newAdminRole",
+          "indexed": true
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "RoleGranted",
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "role",
+          "indexed": true
+        },
+        {
+          "type": "address",
+          "name": "account",
+          "indexed": true
+        },
+        {
+          "type": "address",
+          "name": "sender",
+          "indexed": true
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "RoleRevoked",
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "role",
+          "indexed": true
+        },
+        {
+          "type": "address",
+          "name": "account",
+          "indexed": true
+        },
+        {
+          "type": "address",
+          "name": "sender",
+          "indexed": true
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "ADMIN_ROLE",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "bytes32",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "DEFAULT_ADMIN_ROLE",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "bytes32",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "MAX_BOXES_PER_CSV",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "MAX_CARTONS_PER_BATCH",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "MAX_CARTONS_PER_PROPOSAL",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "MAX_CARTONS_PER_QUARANTINE",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "MAX_OPEN_PROPOSALS_PER_PARTICIPANT",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "acceptProposal",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": "proposalId"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "allCartonIds",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ],
+      "outputs": [
+        {
+          "type": "bytes32",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "batchCount",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "batches",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ],
+      "outputs": [
+        {
+          "type": "uint256",
+          "name": "batchId"
+        },
+        {
+          "type": "uint256",
+          "name": "productId"
+        },
+        {
+          "type": "string",
+          "name": "batchNumber"
+        },
+        {
+          "type": "uint64",
+          "name": "mfgDate"
+        },
+        {
+          "type": "uint64",
+          "name": "expiryDate"
+        },
+        {
+          "type": "uint256",
+          "name": "declaredBoxCount"
+        },
+        {
+          "type": "uint256",
+          "name": "cartonSize"
+        },
+        {
+          "type": "bytes32",
+          "name": "merkleRoot"
+        },
+        {
+          "type": "string",
+          "name": "proofCid"
+        },
+        {
+          "type": "address",
+          "name": "manufacturer"
+        },
+        {
+          "type": "uint8",
+          "name": "status"
+        },
+        {
+          "type": "string",
+          "name": "statusReason"
+        },
+        {
+          "type": "address",
+          "name": "recalledBy"
+        },
+        {
+          "type": "uint64",
+          "name": "registeredAt"
+        },
+        {
+          "type": "uint64",
+          "name": "statusUpdatedAt"
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "cancelProposal",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": "proposalId"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "cartonIdOf",
+      "constant": true,
+      "stateMutability": "pure",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "string",
+          "name": "cartonCode"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "bytes32",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "cartons",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": ""
+        }
+      ],
+      "outputs": [
+        {
+          "type": "bytes32",
+          "name": "cartonId"
+        },
+        {
+          "type": "string",
+          "name": "cartonCode"
+        },
+        {
+          "type": "uint256",
+          "name": "batchId"
+        },
+        {
+          "type": "uint256",
+          "name": "cartonSize"
+        },
+        {
+          "type": "uint256",
+          "name": "dispensedCount"
+        },
+        {
+          "type": "address",
+          "name": "currentHolder"
+        },
+        {
+          "type": "uint256",
+          "name": "pendingProposalId"
+        },
+        {
+          "type": "bool",
+          "name": "quarantined"
+        },
+        {
+          "type": "string",
+          "name": "quarantineReason"
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "computeBoxKey",
+      "constant": true,
+      "stateMutability": "pure",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "cartonId"
+        },
+        {
+          "type": "string",
+          "name": "serial"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "bytes32",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "computeLeaf",
+      "constant": true,
+      "stateMutability": "pure",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "cartonId"
+        },
+        {
+          "type": "string",
+          "name": "serial"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "bytes32",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "dispenseBox",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "cartonId"
+        },
+        {
+          "type": "string",
+          "name": "serialNumber"
+        },
+        {
+          "type": "bytes32[]",
+          "name": "merkleProof"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "dispensedBoxes",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": ""
+        }
+      ],
+      "outputs": [
+        {
+          "type": "bool",
+          "name": "isDispensed"
+        },
+        {
+          "type": "address",
+          "name": "pharmacy"
+        },
+        {
+          "type": "uint64",
+          "name": "dispensedAt"
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "getAllBatches",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "tuple[]",
+          "name": "out",
+          "components": [
+            {
+              "type": "uint256",
+              "name": "batchId"
+            },
+            {
+              "type": "uint256",
+              "name": "productId"
+            },
+            {
+              "type": "string",
+              "name": "batchNumber"
+            },
+            {
+              "type": "uint64",
+              "name": "mfgDate"
+            },
+            {
+              "type": "uint64",
+              "name": "expiryDate"
+            },
+            {
+              "type": "uint256",
+              "name": "declaredBoxCount"
+            },
+            {
+              "type": "uint256",
+              "name": "cartonSize"
+            },
+            {
+              "type": "bytes32",
+              "name": "merkleRoot"
+            },
+            {
+              "type": "string",
+              "name": "proofCid"
+            },
+            {
+              "type": "address",
+              "name": "manufacturer"
+            },
+            {
+              "type": "uint8",
+              "name": "status"
+            },
+            {
+              "type": "string",
+              "name": "statusReason"
+            },
+            {
+              "type": "address",
+              "name": "recalledBy"
+            },
+            {
+              "type": "uint64",
+              "name": "registeredAt"
+            },
+            {
+              "type": "uint64",
+              "name": "statusUpdatedAt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "getAllCartonIds",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "bytes32[]",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "getAllParticipants",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "tuple[]",
+          "name": "out",
+          "components": [
+            {
+              "type": "address",
+              "name": "account"
+            },
+            {
+              "type": "uint8",
+              "name": "role"
+            },
+            {
+              "type": "uint8",
+              "name": "status"
+            },
+            {
+              "type": "string",
+              "name": "displayName"
+            },
+            {
+              "type": "uint256",
+              "name": "cartonSize"
+            },
+            {
+              "type": "uint64",
+              "name": "registeredAt"
+            },
+            {
+              "type": "uint64",
+              "name": "updatedAt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "getAllProducts",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "tuple[]",
+          "name": "out",
+          "components": [
+            {
+              "type": "uint256",
+              "name": "productId"
+            },
+            {
+              "type": "string",
+              "name": "medicineName"
+            },
+            {
+              "type": "string",
+              "name": "dosageForm"
+            },
+            {
+              "type": "address",
+              "name": "manufacturer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "getBatch",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": "id"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "tuple",
+          "name": "",
+          "components": [
+            {
+              "type": "uint256",
+              "name": "batchId"
+            },
+            {
+              "type": "uint256",
+              "name": "productId"
+            },
+            {
+              "type": "string",
+              "name": "batchNumber"
+            },
+            {
+              "type": "uint64",
+              "name": "mfgDate"
+            },
+            {
+              "type": "uint64",
+              "name": "expiryDate"
+            },
+            {
+              "type": "uint256",
+              "name": "declaredBoxCount"
+            },
+            {
+              "type": "uint256",
+              "name": "cartonSize"
+            },
+            {
+              "type": "bytes32",
+              "name": "merkleRoot"
+            },
+            {
+              "type": "string",
+              "name": "proofCid"
+            },
+            {
+              "type": "address",
+              "name": "manufacturer"
+            },
+            {
+              "type": "uint8",
+              "name": "status"
+            },
+            {
+              "type": "string",
+              "name": "statusReason"
+            },
+            {
+              "type": "address",
+              "name": "recalledBy"
+            },
+            {
+              "type": "uint64",
+              "name": "registeredAt"
+            },
+            {
+              "type": "uint64",
+              "name": "statusUpdatedAt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "getBatchCartonIds",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": "batchId"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "bytes32[]",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "getCarton",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "cartonId"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "tuple",
+          "name": "",
+          "components": [
+            {
+              "type": "bytes32",
+              "name": "cartonId"
+            },
+            {
+              "type": "string",
+              "name": "cartonCode"
+            },
+            {
+              "type": "uint256",
+              "name": "batchId"
+            },
+            {
+              "type": "uint256",
+              "name": "cartonSize"
+            },
+            {
+              "type": "uint256",
+              "name": "dispensedCount"
+            },
+            {
+              "type": "address",
+              "name": "currentHolder"
+            },
+            {
+              "type": "uint256",
+              "name": "pendingProposalId"
+            },
+            {
+              "type": "bool",
+              "name": "quarantined"
+            },
+            {
+              "type": "string",
+              "name": "quarantineReason"
+            },
+            {
+              "type": "address[]",
+              "name": "holderHistory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "getCartonCount",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "getCartonsByHolder",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": "holder"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "tuple[]",
+          "name": "out",
+          "components": [
+            {
+              "type": "bytes32",
+              "name": "cartonId"
+            },
+            {
+              "type": "string",
+              "name": "cartonCode"
+            },
+            {
+              "type": "uint256",
+              "name": "batchId"
+            },
+            {
+              "type": "uint256",
+              "name": "cartonSize"
+            },
+            {
+              "type": "uint256",
+              "name": "dispensedCount"
+            },
+            {
+              "type": "address",
+              "name": "currentHolder"
+            },
+            {
+              "type": "uint256",
+              "name": "pendingProposalId"
+            },
+            {
+              "type": "bool",
+              "name": "quarantined"
+            },
+            {
+              "type": "string",
+              "name": "quarantineReason"
+            },
+            {
+              "type": "address[]",
+              "name": "holderHistory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "getDispenseRecord",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "boxKey"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "tuple",
+          "name": "",
+          "components": [
+            {
+              "type": "bool",
+              "name": "isDispensed"
+            },
+            {
+              "type": "address",
+              "name": "pharmacy"
+            },
+            {
+              "type": "uint64",
+              "name": "dispensedAt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "getOpenProposalIds",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": "account"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "uint256[]",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "getParticipant",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": "account"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "tuple",
+          "name": "",
+          "components": [
+            {
+              "type": "address",
+              "name": "account"
+            },
+            {
+              "type": "uint8",
+              "name": "role"
+            },
+            {
+              "type": "uint8",
+              "name": "status"
+            },
+            {
+              "type": "string",
+              "name": "displayName"
+            },
+            {
+              "type": "uint256",
+              "name": "cartonSize"
+            },
+            {
+              "type": "uint64",
+              "name": "registeredAt"
+            },
+            {
+              "type": "uint64",
+              "name": "updatedAt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "getProduct",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": "id"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "tuple",
+          "name": "",
+          "components": [
+            {
+              "type": "uint256",
+              "name": "productId"
+            },
+            {
+              "type": "string",
+              "name": "medicineName"
+            },
+            {
+              "type": "string",
+              "name": "dosageForm"
+            },
+            {
+              "type": "address",
+              "name": "manufacturer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "getProposal",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": "id"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "tuple",
+          "name": "",
+          "components": [
+            {
+              "type": "uint256",
+              "name": "proposalId"
+            },
+            {
+              "type": "address",
+              "name": "sender"
+            },
+            {
+              "type": "address",
+              "name": "recipient"
+            },
+            {
+              "type": "bytes32[]",
+              "name": "cartonIds"
+            },
+            {
+              "type": "uint8",
+              "name": "status"
+            },
+            {
+              "type": "uint64",
+              "name": "createdAt"
+            },
+            {
+              "type": "uint64",
+              "name": "resolvedAt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "getProposalsByParticipant",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": "account"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "tuple[]",
+          "name": "out",
+          "components": [
+            {
+              "type": "uint256",
+              "name": "proposalId"
+            },
+            {
+              "type": "address",
+              "name": "sender"
+            },
+            {
+              "type": "address",
+              "name": "recipient"
+            },
+            {
+              "type": "bytes32[]",
+              "name": "cartonIds"
+            },
+            {
+              "type": "uint8",
+              "name": "status"
+            },
+            {
+              "type": "uint64",
+              "name": "createdAt"
+            },
+            {
+              "type": "uint64",
+              "name": "resolvedAt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "getRoleAdmin",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "role"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "bytes32",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "grantRole",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "role"
+        },
+        {
+          "type": "address",
+          "name": "account"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "hasRole",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "role"
+        },
+        {
+          "type": "address",
+          "name": "account"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "bool",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "invalidateBatch",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": "batchId"
+        },
+        {
+          "type": "string",
+          "name": "reason"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "isBatchExpired",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": "batchId"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "bool",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "participantAddresses",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ],
+      "outputs": [
+        {
+          "type": "address",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "participants",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": ""
+        }
+      ],
+      "outputs": [
+        {
+          "type": "address",
+          "name": "account"
+        },
+        {
+          "type": "uint8",
+          "name": "role"
+        },
+        {
+          "type": "uint8",
+          "name": "status"
+        },
+        {
+          "type": "string",
+          "name": "displayName"
+        },
+        {
+          "type": "uint256",
+          "name": "cartonSize"
+        },
+        {
+          "type": "uint64",
+          "name": "registeredAt"
+        },
+        {
+          "type": "uint64",
+          "name": "updatedAt"
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "productCount",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "products",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ],
+      "outputs": [
+        {
+          "type": "uint256",
+          "name": "productId"
+        },
+        {
+          "type": "string",
+          "name": "medicineName"
+        },
+        {
+          "type": "string",
+          "name": "dosageForm"
+        },
+        {
+          "type": "address",
+          "name": "manufacturer"
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "proposalCount",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "proposals",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ],
+      "outputs": [
+        {
+          "type": "uint256",
+          "name": "proposalId"
+        },
+        {
+          "type": "address",
+          "name": "sender"
+        },
+        {
+          "type": "address",
+          "name": "recipient"
+        },
+        {
+          "type": "uint8",
+          "name": "status"
+        },
+        {
+          "type": "uint64",
+          "name": "createdAt"
+        },
+        {
+          "type": "uint64",
+          "name": "resolvedAt"
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "proposeTransfer",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": "recipient"
+        },
+        {
+          "type": "bytes32[]",
+          "name": "cartonIds"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "quarantineCartons",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32[]",
+          "name": "cartonIds"
+        },
+        {
+          "type": "string",
+          "name": "reason"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "recallBatch",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": "batchId"
+        },
+        {
+          "type": "string",
+          "name": "reason"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "registerBatch",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": "productId"
+        },
+        {
+          "type": "string",
+          "name": "batchNumber"
+        },
+        {
+          "type": "uint64",
+          "name": "mfgDate"
+        },
+        {
+          "type": "uint64",
+          "name": "expiryDate"
+        },
+        {
+          "type": "uint256",
+          "name": "declaredBoxCount"
+        },
+        {
+          "type": "bytes32",
+          "name": "merkleRoot"
+        },
+        {
+          "type": "string",
+          "name": "proofCid"
+        },
+        {
+          "type": "string[]",
+          "name": "cartonCodes"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "registerParticipant",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": "account"
+        },
+        {
+          "type": "uint8",
+          "name": "role"
+        },
+        {
+          "type": "string",
+          "name": "displayName"
+        },
+        {
+          "type": "uint256",
+          "name": "cartonSize"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "registerProduct",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "string",
+          "name": "medicineName"
+        },
+        {
+          "type": "string",
+          "name": "dosageForm"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "reinstateParticipant",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": "account"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "rejectProposal",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": "proposalId"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "renounceRole",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "role"
+        },
+        {
+          "type": "address",
+          "name": "callerConfirmation"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "revokeParticipant",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": "account"
+        },
+        {
+          "type": "string",
+          "name": "reason"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "revokeRole",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "role"
+        },
+        {
+          "type": "address",
+          "name": "account"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "supportsInterface",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes4",
+          "name": "interfaceId"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "bool",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "suspendParticipant",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": "account"
+        },
+        {
+          "type": "string",
+          "name": "reason"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "unquarantineCartons",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32[]",
+          "name": "cartonIds"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "verifyBox",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "cartonId"
+        },
+        {
+          "type": "string",
+          "name": "serialNumber"
+        },
+        {
+          "type": "bytes32[]",
+          "name": "merkleProof"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "tuple",
+          "name": "r",
+          "components": [
+            {
+              "type": "bool",
+              "name": "cartonExists"
+            },
+            {
+              "type": "bool",
+              "name": "proofValid"
+            },
+            {
+              "type": "bool",
+              "name": "isDispensed"
+            },
+            {
+              "type": "bool",
+              "name": "batchExpired"
+            },
+            {
+              "type": "tuple",
+              "name": "dispenseRecord",
+              "components": [
+                {
+                  "type": "bool",
+                  "name": "isDispensed"
+                },
+                {
+                  "type": "address",
+                  "name": "pharmacy"
+                },
+                {
+                  "type": "uint64",
+                  "name": "dispensedAt"
+                }
+              ]
+            },
+            {
+              "type": "tuple",
+              "name": "carton",
+              "components": [
+                {
+                  "type": "bytes32",
+                  "name": "cartonId"
+                },
+                {
+                  "type": "string",
+                  "name": "cartonCode"
+                },
+                {
+                  "type": "uint256",
+                  "name": "batchId"
+                },
+                {
+                  "type": "uint256",
+                  "name": "cartonSize"
+                },
+                {
+                  "type": "uint256",
+                  "name": "dispensedCount"
+                },
+                {
+                  "type": "address",
+                  "name": "currentHolder"
+                },
+                {
+                  "type": "uint256",
+                  "name": "pendingProposalId"
+                },
+                {
+                  "type": "bool",
+                  "name": "quarantined"
+                },
+                {
+                  "type": "string",
+                  "name": "quarantineReason"
+                },
+                {
+                  "type": "address[]",
+                  "name": "holderHistory"
+                }
+              ]
+            },
+            {
+              "type": "tuple",
+              "name": "batch",
+              "components": [
+                {
+                  "type": "uint256",
+                  "name": "batchId"
+                },
+                {
+                  "type": "uint256",
+                  "name": "productId"
+                },
+                {
+                  "type": "string",
+                  "name": "batchNumber"
+                },
+                {
+                  "type": "uint64",
+                  "name": "mfgDate"
+                },
+                {
+                  "type": "uint64",
+                  "name": "expiryDate"
+                },
+                {
+                  "type": "uint256",
+                  "name": "declaredBoxCount"
+                },
+                {
+                  "type": "uint256",
+                  "name": "cartonSize"
+                },
+                {
+                  "type": "bytes32",
+                  "name": "merkleRoot"
+                },
+                {
+                  "type": "string",
+                  "name": "proofCid"
+                },
+                {
+                  "type": "address",
+                  "name": "manufacturer"
+                },
+                {
+                  "type": "uint8",
+                  "name": "status"
+                },
+                {
+                  "type": "string",
+                  "name": "statusReason"
+                },
+                {
+                  "type": "address",
+                  "name": "recalledBy"
+                },
+                {
+                  "type": "uint64",
+                  "name": "registeredAt"
+                },
+                {
+                  "type": "uint64",
+                  "name": "statusUpdatedAt"
+                }
+              ]
+            },
+            {
+              "type": "tuple",
+              "name": "product",
+              "components": [
+                {
+                  "type": "uint256",
+                  "name": "productId"
+                },
+                {
+                  "type": "string",
+                  "name": "medicineName"
+                },
+                {
+                  "type": "string",
+                  "name": "dosageForm"
+                },
+                {
+                  "type": "address",
+                  "name": "manufacturer"
+                }
+              ]
+            },
+            {
+              "type": "tuple",
+              "name": "currentHolderInfo",
+              "components": [
+                {
+                  "type": "address",
+                  "name": "account"
+                },
+                {
+                  "type": "uint8",
+                  "name": "role"
+                },
+                {
+                  "type": "uint8",
+                  "name": "status"
+                },
+                {
+                  "type": "string",
+                  "name": "displayName"
+                },
+                {
+                  "type": "uint256",
+                  "name": "cartonSize"
+                },
+                {
+                  "type": "uint64",
+                  "name": "registeredAt"
+                },
+                {
+                  "type": "uint64",
+                  "name": "updatedAt"
+                }
+              ]
+            },
+            {
+              "type": "tuple",
+              "name": "manufacturerInfo",
+              "components": [
+                {
+                  "type": "address",
+                  "name": "account"
+                },
+                {
+                  "type": "uint8",
+                  "name": "role"
+                },
+                {
+                  "type": "uint8",
+                  "name": "status"
+                },
+                {
+                  "type": "string",
+                  "name": "displayName"
+                },
+                {
+                  "type": "uint256",
+                  "name": "cartonSize"
+                },
+                {
+                  "type": "uint64",
+                  "name": "registeredAt"
+                },
+                {
+                  "type": "uint64",
+                  "name": "updatedAt"
+                }
+              ]
+            },
+            {
+              "type": "tuple",
+              "name": "dispensingPharmacyInfo",
+              "components": [
+                {
+                  "type": "address",
+                  "name": "account"
+                },
+                {
+                  "type": "uint8",
+                  "name": "role"
+                },
+                {
+                  "type": "uint8",
+                  "name": "status"
+                },
+                {
+                  "type": "string",
+                  "name": "displayName"
+                },
+                {
+                  "type": "uint256",
+                  "name": "cartonSize"
+                },
+                {
+                  "type": "uint64",
+                  "name": "registeredAt"
+                },
+                {
+                  "type": "uint64",
+                  "name": "updatedAt"
+                }
+              ]
+            },
+            {
+              "type": "tuple[]",
+              "name": "holderHistoryInfo",
+              "components": [
+                {
+                  "type": "address",
+                  "name": "account"
+                },
+                {
+                  "type": "uint8",
+                  "name": "role"
+                },
+                {
+                  "type": "uint8",
+                  "name": "status"
+                },
+                {
+                  "type": "string",
+                  "name": "displayName"
+                },
+                {
+                  "type": "uint256",
+                  "name": "cartonSize"
+                },
+                {
+                  "type": "uint64",
+                  "name": "registeredAt"
+                },
+                {
+                  "type": "uint64",
+                  "name": "updatedAt"
+                }
+              ]
+            },
+            {
+              "type": "address[]",
+              "name": "flaggedPastHolders"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "deployBlock": 1,
+  "deployBlockHash": "0x63b5497472f27af87fc1289f9fcdd6f56a738884d9c8f7c83c1e2fa2824f4bd5",
+  "deployedAt": "2026-12-05T15:47:40.463Z"
+}

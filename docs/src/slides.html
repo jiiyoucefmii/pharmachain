@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PharmaChain - Presentation - Group 10, Section 2</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  :root { --teal:#0f766e; --teal2:#14b8a6; --tealbg:#ecfdf5; --ink:#0f172a; --slate:#475569; --mute:#94a3b8; --line:#e2e8f0; --bg:#f8fafc; --red:#b91c1c; --redbg:#fef2f2; --amber:#b45309; --amberbg:#fffbeb; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); }
+  .slide { width: 13.333in; height: 7.5in; overflow: hidden; position: relative; page-break-after: always; break-after: page; background: #fff; padding: 0.5in 0.75in 0.6in; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .tag { font-size: 14pt; font-weight: 700; letter-spacing: 2px; color: var(--teal); text-transform: uppercase; }
+  h1 { font-size: 38pt; line-height: 1.08; margin: 0.06in 0 0.28in; font-weight: 700; letter-spacing: -0.5px; }
+  .foot { position: absolute; left: 0.75in; right: 0.75in; bottom: 0.22in; display: flex; justify-content: space-between; font-size: 11pt; color: var(--mute); }
+  .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 0.14in; background: var(--teal); }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { font-size: 20pt; line-height: 1.28; margin-bottom: 0.16in; padding-left: 0.32in; position: relative; color: var(--ink); }
+  li:before { content: ""; position: absolute; left: 0; top: 0.17em; width: 0.15in; height: 0.15in; border-radius: 50%; background: var(--teal2); }
+  li b { color: var(--teal); }
+  .mono { font-family: Consolas, "Courier New", monospace; }
+  code { font-family: Consolas, "Courier New", monospace; background: #f1f5f9; padding: 0 4px; border-radius: 4px; font-size: 0.88em; color: #0b4f4a; }
+  .row { display: flex; gap: 0.45in; align-items: flex-start; }
+  .col { flex: 1; min-width: 0; }
+  .shot { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 18px rgba(15,23,42,.10); display: block; }
+  .card { border: 1.5px solid var(--line); border-radius: 14px; padding: 0.22in 0.26in; background: #fff; }
+  .card h3 { font-size: 22pt; margin: 0 0 0.08in; color: var(--teal); }
+  .card p { font-size: 18pt; line-height: 1.3; margin: 0; color: var(--slate); }
+  .chip { display: inline-block; font-size: 15pt; font-weight: 700; padding: 0.03in 0.16in; border-radius: 999px; }
+  svg { display: block; }
+
+  /* title slide */
+  .title { background: #fff; padding: 0; }
+  .title .band { position:absolute; left:0; top:0; bottom:0; width: 0.5in; background: var(--teal); }
+  .title .in { position:absolute; left: 1.2in; top: 0.75in; right: 0.9in; }
+  .title .school { font-size: 22pt; font-weight: 700; }
+  .title .course { font-size: 18pt; color: var(--slate); margin-top: 0.1in; }
+  .title .instr { font-size: 18pt; color: var(--slate); margin-top: 0.04in; }
+  .title .prop { font-size: 20pt; color: var(--teal); font-weight: 600; margin-top: 0.45in; padding-top: 0.3in; border-top: 1.5px solid var(--line); }
+  .title h1.big { font-size: 80pt; margin: 0.12in 0 0.05in; letter-spacing: -2px; }
+  .title .sub { font-size: 22pt; color: var(--slate); }
+  .title .team { font-size: 22pt; font-weight: 700; margin-top: 0.55in; }
+  .title .grp { font-size: 20pt; color: var(--slate); margin-top: 0.06in; }
+  .title .date { position:absolute; left: 1.2in; bottom: 0.5in; font-size: 18pt; color: var(--slate); }
+
+  table.cmp { border-collapse: collapse; width: 100%; font-size: 18pt; }
+  table.cmp th { text-align: left; padding: 0.12in 0.2in; font-size: 18pt; color: #fff; }
+  table.cmp td { padding: 0.13in 0.2in; border-bottom: 1.5px solid var(--line); vertical-align: middle; line-height: 1.22; }
+  table.cmp td.k { font-weight: 700; width: 24%; }
+  table.cmp td.a { color: var(--red); background: var(--redbg); width: 38%; }
+  table.cmp td.b { color: #065f46; background: var(--tealbg); }
+  table.cmp th.a { background: #b91c1c; } table.cmp th.b { background: var(--teal); } table.cmp th.k { background: var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- 1 TITLE -->
+<section class="slide title">
+  <div class="band"></div>
+  <div class="in">
+    <div class="school">École Nationale Supérieure en Intelligence Artificielle (ENSIA)</div>
+    <div class="course">Introduction to Blockchain Lab — 2026/2027</div>
+    <div class="instr">Instructors: Dr. Noureddine Lasla &amp; Dr. Karim Lounis</div>
+    <div class="prop">Mini-Project Proposal #2 — Pharmaceutical Anti-Counterfeit Verification</div>
+    <h1 class="big">PharmaChain</h1>
+    <div class="sub">Batch registry, carton custody and public QR verification for medicines</div>
+    <div class="team">BAATCHIA Abderrahmane · GARAMIDA Adel Abderraouf · BOUZOUL Mehdi</div>
+    <div class="grp">Group 10 — Section 2</div>
+  </div>
+  <div class="date">December 2026</div>
+  <svg style="position:absolute; right:0.9in; top:0.7in" width="1.5in" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+    <path d="M60 6 L112 24 V68 C112 100 90 124 60 134 C30 124 8 100 8 68 V24 Z" fill="#ccfbf1" stroke="#0f766e" stroke-width="5"/>
+    <rect x="34" y="40" width="22" height="22" fill="#0f766e"/><rect x="64" y="40" width="22" height="22" fill="#0f766e" opacity=".55"/>
+    <rect x="34" y="70" width="22" height="22" fill="#0f766e" opacity=".55"/><rect x="64" y="70" width="22" height="22" fill="#0f766e"/>
+    <path d="M44 102 L56 112 L78 88" fill="none" stroke="#0f172a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="tag">01 · The problem</div>
+  <h1>Counterfeits hide between companies</h1>
+  <div class="row">
+    <div class="col" style="flex:1.45">
+      <ul>
+        <li><b>About 1 in 10</b> medical products in low- and middle-income countries is substandard or falsified (WHO, 2017)</li>
+        <li>A <b>batch</b> is one production run: same batch number, manufacturing date and expiry; recalls work per batch</li>
+        <li>Every hop is a record owned by a party with its own interest</li>
+        <li><b>Algeria:</b> MIPH steers national production, ANPP approves and oversees, PCH and thousands of pharmacies dispense</li>
+        <li>Our question: is this box registered, who held it, is its batch recalled?</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:0.75">
+      <svg viewBox="0 0 300 420" width="88%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <defs><marker id="p1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#475569"/></marker></defs>
+        <g font-size="19" font-weight="700" text-anchor="middle">
+          <rect x="40" y="10" width="220" height="62" rx="12" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.5"/><text x="150" y="48" fill="#0f172a">Manufacturer</text>
+          <rect x="40" y="120" width="220" height="62" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/><text x="150" y="158" fill="#0f172a">Distributor</text>
+          <rect x="40" y="230" width="220" height="62" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/><text x="150" y="268" fill="#0f172a">Pharmacy</text>
+          <rect x="40" y="340" width="220" height="62" rx="12" fill="#fff" stroke="#64748b" stroke-width="2.5" stroke-dasharray="7 5"/><text x="150" y="378" fill="#0f172a">Patient</text>
+        </g>
+        <g stroke="#475569" stroke-width="3" marker-end="url(#p1)"><line x1="150" y1="72" x2="150" y2="116"/><line x1="150" y1="182" x2="150" y2="226"/><line x1="150" y1="292" x2="150" y2="336"/></g>
+        <g font-size="15" fill="#b91c1c" font-weight="700"><text x="168" y="100">own database</text><text x="168" y="210">delivery notes</text><text x="168" y="320">can't verify</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="foot"><span>PharmaChain · Group 10, Section 2</span><span>2 / 13</span></div>
+</section>
+
+<!-- 3 WHY BLOCKCHAIN -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="tag">02 · Why blockchain</div>
+  <h1>Why not just a central database?</h1>
+  <table class="cmp">
+    <tr><th class="k">Need</th><th class="a">Central database</th><th class="b">Shared ledger</th></tr>
+    <tr><td class="k">Competitors must trust it</td><td class="a">Whoever hosts it is trusted by everyone else</td><td class="b">No single host; same rules for all</td></tr>
+    <tr><td class="k">Rogue DBA</td><td class="a"><code>UPDATE</code> / <code>DELETE</code> rewrite history silently</td><td class="b">Append-only; every change signed and visible</td></tr>
+    <tr><td class="k">Non-repudiation</td><td class="a">Logs the operator can edit</td><td class="b">ECDSA signature on every action</td></tr>
+    <tr><td class="k">Shared recall state</td><td class="a">Sync jobs, emails, delays</td><td class="b">One write, enforced at once</td></tr>
+  </table>
+  <p style="font-size:18pt;color:#475569;margin:0.28in 0 0;line-height:1.3"><b style="color:#b45309">Honest boundary:</b> the importer, proof replicas and the physical box stay outside the ledger (slide 11).</p>
+  <div class="foot"><span>PharmaChain · Group 10, Section 2</span><span>3 / 13</span></div>
+</section>
+
+<!-- 4 ARCHITECTURE -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="tag">03 · Architecture</div>
+  <h1>One contract, a thin backend, six screens</h1>
+  <svg viewBox="0 0 1180 400" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <defs><marker id="p2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#0f766e"/></marker></defs>
+    <g font-size="19" text-anchor="middle">
+      <rect x="0" y="0" width="1180" height="64" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="175" y="40" fill="#0f172a">Patient (phone camera)</text><text x="465" y="40" fill="#0f172a">Pharmacy</text><text x="660" y="40" fill="#0f172a">Distributor</text><text x="860" y="40" fill="#0f172a">Manufacturer</text><text x="1060" y="40" fill="#0f172a">Regulator</text>
+    </g>
+    <line x1="590" y1="64" x2="590" y2="104" stroke="#0f766e" stroke-width="3.5" marker-end="url(#p2)"/>
+    <rect x="260" y="106" width="660" height="82" rx="14" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>
+    <text x="590" y="144" font-size="24" font-weight="700" text-anchor="middle" fill="#0f172a">Frontend · React + ethers v6</text>
+    <text x="590" y="172" font-size="18" text-anchor="middle" fill="#334155">/verify  /admin  /manufacturer  /distributor  /pharmacy  /security-test</text>
+    <line x1="400" y1="188" x2="260" y2="246" stroke="#0f766e" stroke-width="3.5" marker-end="url(#p2)"/>
+    <line x1="780" y1="188" x2="900" y2="246" stroke="#0f766e" stroke-width="3.5" marker-end="url(#p2)"/>
+    <text x="40" y="222" font-size="17" fill="#0f766e">JSON-RPC · MetaMask signer</text>
+    <text x="930" y="222" font-size="17" fill="#0f766e">REST · proofs, CSV</text>
+    <rect x="0" y="250" width="480" height="150" rx="14" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+    <text x="240" y="288" font-size="23" font-weight="700" text-anchor="middle" fill="#0f172a">Hardhat chain · PharmaRegistry</text>
+    <text x="240" y="322" font-size="18" text-anchor="middle" fill="#334155">roles · batches + Merkle root · cartons</text>
+    <text x="240" y="350" font-size="18" text-anchor="middle" fill="#334155">proposals · dispense records · recall state</text>
+    <text x="240" y="380" font-size="17" text-anchor="middle" fill="#0f766e" font-weight="700">THE AUTHORITY</text>
+    <rect x="560" y="250" width="620" height="150" rx="14" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+    <text x="870" y="288" font-size="23" font-weight="700" text-anchor="middle" fill="#0f172a">Backend · Express + sql.js</text>
+    <text x="870" y="320" font-size="18" text-anchor="middle" fill="#334155">CSV rules · duplicate-serial SQLite index · Merkle builder</text>
+    <rect x="590" y="338" width="170" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><text x="675" y="367" font-size="18" text-anchor="middle" fill="#0f172a">Replica 1</text>
+    <rect x="780" y="338" width="170" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><text x="865" y="367" font-size="18" text-anchor="middle" fill="#0f172a">Replica 2</text>
+    <rect x="970" y="338" width="190" height="44" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/><text x="1065" y="367" font-size="18" text-anchor="middle" fill="#475569">IPFS (optional)</text>
+  </svg>
+  <p style="font-size:20pt;margin:0.22in 0 0;color:#334155"><b style="color:#0f766e">Chain decides.</b> Backend only affects availability, never integrity.</p>
+  <div class="foot"><span>PharmaChain · Group 10, Section 2</span><span>4 / 13</span></div>
+</section>
+
+<!-- 5 HIERARCHY + MERKLE -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="tag">04 · Data model</div>
+  <h1>Product → Batch → Carton → Box</h1>
+  <div class="row">
+    <div class="col" style="flex:1.7">
+      <svg viewBox="0 0 700 380" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <defs><marker id="p3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#475569"/></marker></defs>
+        <g font-size="19" font-weight="700" text-anchor="middle">
+          <rect x="0" y="10" width="170" height="62" rx="10" fill="#0f766e"/><text x="85" y="49" fill="#fff">Product</text>
+          <rect x="0" y="106" width="170" height="62" rx="10" fill="#14b8a6"/><text x="85" y="145" fill="#fff">Batch</text>
+          <rect x="0" y="202" width="170" height="62" rx="10" fill="#5eead4"/><text x="85" y="241" fill="#0f172a">Carton</text>
+          <rect x="0" y="298" width="170" height="62" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/><text x="85" y="337" fill="#0f172a">Box (serial)</text>
+        </g>
+        <g stroke="#475569" stroke-width="2.5" marker-end="url(#p3)"><line x1="85" y1="72" x2="85" y2="104"/><line x1="85" y1="168" x2="85" y2="200"/><line x1="85" y1="264" x2="85" y2="296"/></g>
+        <g font-size="14" fill="#475569"><text x="104" y="94">1 expiry date</text><text x="104" y="190">fixed size, 1 holder</text><text x="104" y="286">dispensed once</text></g>
+        <!-- tree -->
+        <g font-size="16" text-anchor="middle">
+          <rect x="420" y="10" width="200" height="50" rx="9" fill="#0f172a"/><text x="520" y="32" fill="#fff" font-weight="700">merkleRoot</text><text x="520" y="52" fill="#99f6e4" font-size="13">32 bytes on-chain</text>
+          <rect x="290" y="110" width="110" height="40" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><text x="345" y="137" fill="#0f172a">h01</text>
+          <rect x="600" y="110" width="100" height="40" rx="8" fill="#fbbf24" stroke="#b45309" stroke-width="2"/><text x="650" y="137" fill="#0f172a" font-weight="700">sibling</text>
+          <rect x="230" y="210" width="90" height="40" rx="8" fill="#fbbf24" stroke="#b45309" stroke-width="2"/><text x="275" y="237" fill="#0f172a" font-weight="700">sibling</text>
+          <rect x="350" y="210" width="90" height="40" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><text x="395" y="237" fill="#0f172a">h23</text>
+          <rect x="230" y="306" width="80" height="48" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><text x="270" y="336" fill="#0f172a">leaf 0</text>
+          <rect x="320" y="306" width="90" height="48" rx="8" fill="#99f6e4" stroke="#0f766e" stroke-width="3"/><text x="365" y="336" fill="#0f172a" font-weight="700">your box</text>
+          <rect x="420" y="306" width="80" height="48" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><text x="460" y="336" fill="#0f172a">leaf 2</text>
+          <rect x="510" y="306" width="80" height="48" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><text x="550" y="336" fill="#0f172a">leaf 3</text>
+        </g>
+        <g stroke="#94a3b8" stroke-width="2" fill="none"><path d="M520 60 L345 110"/><path d="M520 60 L650 110"/><path d="M345 150 L275 210"/><path d="M345 150 L395 210"/><path d="M275 250 L270 306"/><path d="M275 250 L365 306"/><path d="M395 250 L460 306"/><path d="M395 250 L550 306"/></g>
+        <g stroke="#0f766e" stroke-width="4.5" fill="none"><path d="M520 60 L345 110"/><path d="M345 150 L275 210"/><path d="M275 250 L365 306"/></g>
+      </svg>
+    </div>
+    <div class="col" style="flex:1">
+      <ul>
+        <li><b>One 32-byte root</b> per batch commits every serial</li>
+        <li>Proof ≈ <b>log₂ N</b> hashes: 16 for 50,000 boxes</li>
+        <li>Leaf: <code>abi.encode(cartonId, serial)</code>, hashed twice</li>
+        <li>OpenZeppelin <code>StandardMerkleTree</code> + <code>MerkleProof</code></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>PharmaChain · Group 10, Section 2</span><span>5 / 13</span></div>
+</section>
+
+<!-- 6 TWO-STEP PROPOSALS -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="tag">05 · Custody</div>
+  <h1>Two-step transfers with safety rules</h1>
+  <div class="row">
+    <div class="col" style="flex:1.15">
+      <svg viewBox="0 0 560 380" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <defs><marker id="p4" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#334155"/></marker></defs>
+        <circle cx="20" cy="190" r="11" fill="#0f172a"/>
+        <g font-size="22" font-weight="700" text-anchor="middle">
+          <rect x="90" y="140" width="190" height="100" rx="14" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/><text x="185" y="184" fill="#0f172a">Proposed</text><text x="185" y="214" font-size="16" font-weight="400" fill="#134e4a">cartons reserved</text>
+          <rect x="360" y="10" width="200" height="88" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><text x="460" y="52" fill="#14532d">Accepted</text><text x="460" y="80" font-size="16" font-weight="400" fill="#166534">holder changes</text>
+          <rect x="360" y="146" width="200" height="88" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/><text x="460" y="188" fill="#7f1d1d">Rejected</text><text x="460" y="216" font-size="16" font-weight="400" fill="#991b1b">cartons unlocked</text>
+          <rect x="360" y="282" width="200" height="88" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/><text x="460" y="324" fill="#334155">Cancelled</text><text x="460" y="352" font-size="16" font-weight="400" fill="#475569">sender or auto</text>
+        </g>
+        <g stroke="#334155" stroke-width="3" fill="none" marker-end="url(#p4)"><path d="M32 190 L88 190"/><path d="M280 165 L358 70"/><path d="M280 190 L358 190"/><path d="M280 215 L358 310"/></g>
+        <text x="20" y="170" font-size="15" fill="#334155">propose</text>
+      </svg>
+    </div>
+    <div class="col" style="flex:1">
+      <ul>
+        <li>Recipient signs after a <b>provenance inspection</b></li>
+        <li>Accept is <b>all-or-nothing</b>, every carton re-validated</li>
+        <li>Reject and cancel <b>never wedge</b>, even after a recall</li>
+        <li>Suspend or revoke: <b>auto-cancel</b> (≤ 500 unlocks)</li>
+        <li>Manufacturer status checked in <b>O(1)</b></li>
+        <li>Suspended past holder: <b style="color:#b91c1c">red warning</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>PharmaChain · Group 10, Section 2</span><span>6 / 13</span></div>
+</section>
+
+<!-- 7 VERIFICATION STATES -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="tag">06 · Public verification</div>
+  <h1>Honest answers, safety first</h1>
+  <div class="row">
+    <div class="col" style="flex:1">
+      <div style="display:flex;flex-direction:column;gap:0.13in">
+        <div><span class="chip" style="background:#d1fae5;color:#065f46">REGISTERED IDENTIFIER (VALID)</span></div>
+        <div><span class="chip" style="background:#e0f2fe;color:#075985">ALREADY DISPENSED</span></div>
+        <div><span class="chip" style="background:#fee2e2;color:#991b1b">RECALLED · INVALID · EXPIRED</span></div>
+        <div><span class="chip" style="background:#ffedd5;color:#9a3412">RESTRICTED · QUARANTINED</span></div>
+        <div><span class="chip" style="background:#fef3c7;color:#92400e">VERIFICATION UNAVAILABLE</span></div>
+        <div><span class="chip" style="background:#fee2e2;color:#991b1b">IDENTIFIER NOT VERIFIED</span></div>
+      </div>
+      <ul style="margin-top:0.3in">
+        <li>Recall banner sits <b>above</b> ALREADY DISPENSED</li>
+        <li>Past suspended holder named in <b style="color:#b91c1c">red</b></li>
+        <li>Replica 1 → Replica 2 failover, shown as a badge</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:1.05">
+      <img class="shot" src="../assets/slide_valid.png" style="width:100%" alt="Verify page">
+    </div>
+  </div>
+  <div class="foot"><span>PharmaChain · Group 10, Section 2</span><span>7 / 13</span></div>
+</section>
+
+<!-- 8 LABS -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="tag">07 · Course link</div>
+  <h1>Labs 1 to 4, put to work</h1>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.28in">
+    <div class="card"><h3>Lab 1 · Blocks, SHA-256, PoW</h3><p>Hardhat chains signed blocks by hash. Real network: PoA / QBFT instead of PoW.</p></div>
+    <div class="card"><h3>Lab 2 · Merkle trees</h3><p>One root per batch. Box membership proved in O(log₂ N) hashes.</p></div>
+    <div class="card"><h3>Lab 3 · ECDSA, double-spend</h3><p>Every hand-off is signed. A box is single-spend: no second dispense.</p></div>
+    <div class="card"><h3>Lab 4 · Solidity, O(1), RBAC</h3><p>Mappings, O(1) manufacturer status, <code>require</code> reverts, React + ethers.</p></div>
+  </div>
+  <div class="foot"><span>PharmaChain · Group 10, Section 2</span><span>8 / 13</span></div>
+</section>
+
+<!-- 9 SECURITY -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="tag">08 · Security</div>
+  <h1>The contract says no, not the UI</h1>
+  <div class="row">
+    <div class="col" style="flex:1.05">
+      <img class="shot" src="../assets/slide_security.png" style="width:100%" alt="Security console">
+      <p style="font-size:18pt;color:#475569;margin:0.18in 0 0">Attacker console: account #4, unregistered</p>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="mono" style="font-size:18pt;line-height:1.3">
+        <div style="margin-bottom:0.13in"><b>registerProduct</b><br><span style="color:#b91c1c">PR: caller is not active manufacturer</span></div>
+        <div style="margin-bottom:0.13in"><b>recallBatch</b><br><span style="color:#b91c1c">PR: not authorized to recall</span></div>
+        <div style="margin-bottom:0.13in"><b>acceptProposal</b><br><span style="color:#b91c1c">PR: caller is not proposal recipient</span></div>
+        <div style="margin-bottom:0.13in"><b>dispenseBox</b><br><span style="color:#b91c1c">PR: caller is not active pharmacy</span></div>
+        <div><b>registerParticipant, quarantineCartons</b><br><span style="color:#b91c1c">PR: caller is not admin</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>PharmaChain · Group 10, Section 2</span><span>9 / 13</span></div>
+</section>
+
+<!-- 10 TEST RESULTS -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="tag">09 · Verified results</div>
+  <h1>Tested, not just built</h1>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.25in">
+    <div class="card" style="text-align:center"><div style="font-size:54pt;font-weight:700;color:#0f766e;line-height:1">32</div><p style="margin-top:0.1in">contract tests passing</p></div>
+    <div class="card" style="text-align:center"><div style="font-size:54pt;font-weight:700;color:#0f766e;line-height:1">24</div><p style="margin-top:0.1in">backend tests, incl. live on-chain proof</p></div>
+    <div class="card" style="text-align:center"><div style="font-size:54pt;font-weight:700;color:#0f766e;line-height:1">17</div><p style="margin-top:0.1in">front-end self-tests, build 0 errors</p></div>
+    <div class="card" style="text-align:center"><div style="font-size:38pt;font-weight:700;color:#0f766e;line-height:1.3">23,909 B</div><p style="margin-top:0.1in">bytecode, under 24,576 limit</p></div>
+  </div>
+  <ul style="margin-top:0.38in">
+    <li>Express-built proof passes <code>verifyBox</code> and <code>dispenseBox</code> on a live node</li>
+    <li>Failover, both-offline 503, tampered file 502, double-dispense revert</li>
+    <li>6 routes, 0 console errors; no native add-ons (<code>sql.js</code>)</li>
+  </ul>
+  <div class="foot"><span>PharmaChain · Group 10, Section 2</span><span>10 / 13</span></div>
+</section>
+
+<!-- 11 HONEST LIMITS -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="tag">10 · Honest limits</div>
+  <h1>What the system cannot prove</h1>
+  <style>.big li{font-size:24pt;margin-bottom:0.26in}</style>
+  <div class="row big">
+    <div class="col">
+      <ul>
+        <li><b>Physical box swapping</b> inside a sealed carton</li>
+        <li><b>Copied QR labels</b>: first dispense wins</li>
+        <li><b>Carton contents</b> versus the registered list</li>
+      </ul>
+    </div>
+    <div class="col">
+      <ul>
+        <li><b>Importer bypass</b> skips the duplicate index</li>
+        <li><b>Offline KYC</b> of every approved wallet</li>
+        <li><b>Single-node</b> demo chain, not real replication</li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top:0.45in;border-left:6px solid #b91c1c;background:#fef2f2;padding:0.2in 0.3in;border-radius:0 12px 12px 0;font-size:26pt;line-height:1.3;color:#7f1d1d">
+    “This verifies a registered identifier, <b>not the physical contents</b> of the box.”
+  </div>
+  <div class="foot"><span>PharmaChain · Group 10, Section 2</span><span>11 / 13</span></div>
+</section>
+
+<!-- 12 DEPLOYMENT -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="tag">11 · Algerian deployment</div>
+  <h1>From laptop demo to national pilot</h1>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.22in;position:relative">
+    <div class="card"><div class="chip" style="background:#ccfbf1;color:#0f766e;margin-bottom:0.1in">1</div><h3 style="font-size:20pt">Consortium chain</h3><p>Besu QBFT. ANPP, manufacturers and PCH as validators.</p></div>
+    <div class="card"><div class="chip" style="background:#ccfbf1;color:#0f766e;margin-bottom:0.1in">2</div><h3 style="font-size:20pt">GS1 bridge</h3><p>DataMatrix serial and carton SSCC map to our ids.</p></div>
+    <div class="card"><div class="chip" style="background:#ccfbf1;color:#0f766e;margin-bottom:0.1in">3</div><h3 style="font-size:20pt">Pharmacy POS</h3><p>Chifa-style software signs with hidden app-managed keys.</p></div>
+    <div class="card"><div class="chip" style="background:#ccfbf1;color:#0f766e;margin-bottom:0.1in">4</div><h3 style="font-size:20pt">Pinning service</h3><p>IPFS cluster pinned by several parties.</p></div>
+  </div>
+  <ul style="margin-top:0.4in">
+    <li>Same contract, unchanged: it already encodes roles and rules</li>
+    <li>No currency: zero gas price, permissioned nodes and accounts</li>
+    <li>Duplicate-serial index stays a regulator-run database</li>
+  </ul>
+  <div class="foot"><span>PharmaChain · Group 10, Section 2</span><span>12 / 13</span></div>
+</section>
+
+<!-- 13 DEMO FLOW -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="tag">12 · Live demo</div>
+  <h1>Our 3-minute defense, six scenes</h1>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.22in">
+    <div class="card"><span class="chip" style="background:#ccfbf1;color:#0f766e">0:00</span><h3 style="font-size:20pt;margin-top:0.08in">1 · Admin and roles</h3><p>Regulator account #0</p></div>
+    <div class="card"><span class="chip" style="background:#ccfbf1;color:#0f766e">0:30</span><h3 style="font-size:20pt;margin-top:0.08in">2 · Register batch</h3><p>CSV, Merkle root, box QR</p></div>
+    <div class="card"><span class="chip" style="background:#ccfbf1;color:#0f766e">1:00</span><h3 style="font-size:20pt;margin-top:0.08in">3 · Two-step transfer</h3><p>Provenance inspector</p></div>
+    <div class="card"><span class="chip" style="background:#ccfbf1;color:#0f766e">1:30</span><h3 style="font-size:20pt;margin-top:0.08in">4 · Dispense + scan</h3><p>Phone shows ALREADY DISPENSED</p></div>
+    <div class="card"><span class="chip" style="background:#fee2e2;color:#991b1b">2:00</span><h3 style="font-size:20pt;margin-top:0.08in">5 · Safety</h3><p>Suspend, recall, replica failover</p></div>
+    <div class="card"><span class="chip" style="background:#fee2e2;color:#991b1b">2:30</span><h3 style="font-size:20pt;margin-top:0.08in">6 · Attacker console</h3><p>Real contract reverts</p></div>
+  </div>
+  <p style="font-size:26pt;font-weight:700;color:#0f766e;margin:0.4in 0 0">Questions?</p>
+  <div class="foot"><span>PharmaChain · Group 10, Section 2</span><span>13 / 13</span></div>
+</section>
+
+</body>
+</html>
